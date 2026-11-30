@@ -97,3 +97,23 @@ communes:
     licence: "OFS — open government data, utilisation libre avec indication de la source (conditions à confirmer sur bfs.admin.ch)"
     titre: "Hôtellerie : offre et demande des établissements ouverts par commune et par mois (HESTA, hôtels seulement)"
     url_page: "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-1003020000_201/px-x-1003020000_201.px"
+  insee_cap:
+    url: "https://api.insee.fr/melodi/file/DS_TOUR_CAP_2026/PARQUET"
+    licence: "INSEE — Licence Ouverte / Open Licence (Etalab), réutilisation libre avec mention de la source"
+    titre: "Capacités d'hébergements touristiques par commune (hôtels, campings, autres hébergements collectifs), 2026"
+    url_page: "https://api.insee.fr/melodi/range/DS_TOUR_CAP"
+  insee_freq:
+    url: "https://api.insee.fr/melodi/data/DS_TOUR_FREQ"
+    licence: "INSEE — Licence Ouverte / Open Licence (Etalab), réutilisation libre avec mention de la source"
+    titre: "Fréquentation des hébergements touristiques : nuitées mensuelles (hôtels par département, campings et autres par région)"
+    url_page: "https://api.insee.fr/melodi/range/DS_TOUR_FREQ"
+  istat_cap:
+    url: "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC%20Capacity%20of%20tourist%20accommodation%20municipal.zip"
+    licence: "ISTAT — réutilisation avec citation de la source (licence Creative Commons BY, version à confirmer sur https://www.istat.it/note-legali/)"
+    titre: "Capacità degli esercizi ricettivi per comune (validation de la clé de capacité)"
+    url_page: "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC%20Capacity%20of%20tourist%20accommodation%20municipal.zip"
+  insee_pop:
+    url: "https://api.insee.fr/melodi/data/DS_POPULATIONS_REFERENCE?POPREF_MEASURE=PMUN&TIME_PERIOD=2023&maxResult=60000"
+    licence: "INSEE — Licence Ouverte / Open Licence (Etalab), réutilisation libre avec mention de la source"
+    titre: "Populations municipales de référence 2023 par commune"
+    url_page: "https://api.insee.fr/melodi/range/DS_POPULATIONS_REFERENCE"

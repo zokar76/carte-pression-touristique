@@ -50,7 +50,10 @@ Statut : **✔ vérifié** (code présent, structure inspectée) · **✔ API** 
 | Islande | Hagstofa **SAM01603** (tous hébergements, par commune et par mois) ; **MAN02005** (population par commune) | 62 communes | Mensuel | 2008 → 2025 | ✔ **utilisé** (7 zones) | Somme des communes = total national (contrôlé). 9 communes au nom différent de GISCO LAU (Reykjavík, Akureyri…) conservées pour les totaux |
 | Danemark | Statistics Denmark **TURIST** | Landsdele (= NUTS 3) seulement | Mensuel | — | ✔ API | Pas de niveau communal → zones danoises en NUTS 3 |
 | Féroé | Hagstova **GIST02010** (hôtels par région et mois) | Régions | Mensuel | 2013M01 → 2026M10 | ✔ API (non encore branché) | Population à prendre chez Hagstova ; zone Féroé encore n.d. |
-| France | INSEE, enquêtes de fréquentation | Département | Mensuel | ? | ? à vérifier | **Pas de nuitées mensuelles communales en données ouvertes** (Mont-Saint-Michel reste n.d.) ; bilans CRT/ADT (Flux Vision) : PDF publics |
+| France | INSEE Melodi **DS_TOUR_FREQ** (nuitées mensuelles : hôtels par département, campings et autres hébergements collectifs par région) | Département / région | Mensuel | 2022 → 2025 | ✔ **utilisé** | Total réparti sur les communes par la capacité (ci-dessous) ; bilans CRT/ADT (Flux Vision) : PDF publics, non utilisés |
+| France | INSEE Melodi **DS_TOUR_CAP** (capacité d'hébergement par commune : chambres, emplacements, lits) | Commune | Annuel (2026) | 2026 | ✔ **utilisé** | Clé de répartition (niveau B, confiance faible) |
+| France | INSEE Melodi **DS_POPULATIONS_REFERENCE** (population municipale 2023) | Commune | Annuel | 2023 | ✔ **utilisé** | GISCO LAU sans population pour la France |
+| Italie | ISTAT, fichier « DCSC Capacity of tourist accommodation municipal.zip » (lits par commune, 2002-2025) | Commune | Annuel | 2002 → 2025 | ✔ utilisé | Validation de la clé de capacité (VALIDATION §17) |
 | Italie | ISTAT, fichier « DCSC_Occupancy_in_collective_accommodation.zip » (feuilles *Comunali Mensili* et *Comunali annuali*) | **2 470 communes en mensuel** (y compris Bolzano et Trente) ; ~7 300 en annuel | Mensuel + annuel | 2022 → 2025 | ✔ **utilisé** (21 zones) | Communes absentes = secret statistique ; repli niveau C (annuel communal × profil mensuel du NUTS 3) |
 | Espagne | INE, EOH « puntos / zonas turísticas » ; indicateurs téléphonie mobile | Points/zones touristiques | Mensuel | ? | ? à vérifier | |
 | Autriche | Statistik Austria OGD (`OGD_touextsai_Tour_UA_1`, `_HKL_1`) | **Land seulement** en données ouvertes | Mensuel | 1973 → | ✔ API | Communes uniquement dans STATcube (inscription) → Hallstatt reste n.d. |
@@ -80,6 +83,7 @@ Statut : **✔ vérifié** (code présent, structure inspectée) · **✔ API** 
 | Wikimedia Commons (photos géolocalisées) | ? | |
 | Flickr API | ? | Clé API requise → identifiants à demander |
 | Inside Airbnb | ? | CC BY 4.0, couverture par ville |
+| **OpenStreetMap** via Overpass (`tourism=hotel|guest_house|hostel|motel|camp_site|caravan_site|chalet|apartment|alpine_hut`) | ✔ utilisé (proxy D : Norvège pour calibration, Västra Götaland, Haute-Autriche) | ODbL ; instance publique saturée par moments, requêtes mises en cache |
 | Google Trends | ? | Pas d'API officielle stable ; à éviter ou utiliser avec prudence |
 | OSM `tourism=*` (Overpass) | ? | ODbL |
 | **OpenHolidays API** (`/Countries`, `/Subdivisions`, `/SchoolHolidays`) | ✔ utilisé | ODbL ; 2023-2025 en un appel par pays. **36 pays listés, mais aucune donnée pour NO, SE (0 période), DK, FI, IS, UK, EL, CY** — à compléter par les calendriers officiels |

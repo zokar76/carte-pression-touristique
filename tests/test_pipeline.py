@@ -177,3 +177,13 @@ def test_zones_with_nights_have_index():
     z = df[(df["layer"] == "zones") & (df["period"] == "ref") & df["N"].notna()]
     missing = sorted(set(z[z["IP"].isna()]["geo"]))
     assert missing in ([], ["svalbard"])  # Svalbard : pas de population Eurostat (NO0B2)
+
+
+def test_zone_yaml_keys_clean():
+    """Une virgule non protégée dans un nom crée une clé parasite en YAML « flow »."""
+    import yaml
+    from pipeline.common import CONFIG
+    allowed = {"id", "nom", "pays", "type", "communes", "nuts", "nuts2021", "cntr", "contexte", "approx",
+               "sous_estimation", "geom_nuts"}
+    zones = yaml.safe_load((CONFIG / "zones.yaml").read_text(encoding="utf-8"))
+    assert [z["id"] for z in zones if set(z) - allowed] == []

@@ -5,6 +5,7 @@
 #   nuts: [codes]      → somme d'unités NUTS 2 ou NUTS 3 (2024) — données Eurostat (niveau A ou B).
 #   nuts2021: [codes]  → géométrie NUTS 2021 (Royaume-Uni, hors Eurostat) — n.d.
 #   cntr: code         → géométrie pays GISCO (Féroé) — n.d.
+# Une commune ambiguë (homonymes) s'écrit par son code GISCO LAU, ex. FR_65463.
 # Attention : "NO" doit être entre guillemets (YAML 1.1 le lirait comme booléen faux).
 # type ∈ {littoral, montagne, ville, nature, ile, culturel} : sert aux « alternatives plus calmes ».
 # sous_estimation : flux non captés par les nuitées marchandes (excursionnistes, croisieres,
@@ -12,305 +13,334 @@
 # approx : true quand le périmètre NUTS déborde nettement de la destination réelle.
 
 # ───────────────────────── NORVÈGE (SSB 12894, communes) ─────────────────────────
-- {id: lofoten, nom: Lofoten, pays: "NO", type: [ile, montagne, littoral, nature], communes: [Vågan, Vestvågøy, Flakstad, Moskenes, Værøy, Røst], sous_estimation: [camping-cars, croisieres, residences-secondaires]}
-- {id: vesteralen, nom: Vesterålen, pays: "NO", type: [ile, montagne, littoral, nature], communes: [Hadsel, Bø, Øksnes, Sortland - Suortá, Andøy], sous_estimation: [camping-cars]}
-- {id: senja, nom: Senja, pays: "NO", type: [ile, montagne, littoral, nature], communes: [Senja], sous_estimation: [camping-cars]}
-- {id: tromso, nom: Tromsø, pays: "NO", type: [ville, littoral, nature], communes: [Tromsø], sous_estimation: [croisieres]}
-- {id: lyngen, nom: Alpes de Lyngen, pays: "NO", type: [montagne, nature], communes: [Lyngen - Ivgu - Yykeä, Storfjord - Omasvuotna - Omasvuono, Gáivuotna - Kåfjord - Kaivuono]}
-- {id: nordkapp, nom: Cap Nord, pays: "NO", type: [littoral, nature], communes: [Nordkapp], sous_estimation: [croisieres, camping-cars, excursionnistes]}
-- {id: alta, nom: Alta, pays: "NO", type: [nature, culturel], communes: [Alta]}
-- {id: varanger, nom: Varanger, pays: "NO", type: [littoral, nature], communes: [Vadsø, Vardø, Båtsfjord, Berlevåg, Unjárga - Nesseby, Sør-Varanger]}
-- {id: finnmarksvidda, nom: Finnmarksvidda (Karasjok, Kautokeino), pays: "NO", type: [nature, culturel], communes: [Kárásjohka - Karasjok, Guovdageaidnu - Kautokeino]}
-- {id: narvik, nom: Narvik et Ofoten, pays: "NO", type: [montagne, nature], communes: [Narvik, Hábmer - Hamarøy, Evenes - Evenássi]}
-- {id: bodo, nom: Bodø et Saltstraumen, pays: "NO", type: [ville, littoral, nature], communes: [Bodø, Gildeskål, Meløy]}
-- {id: helgeland, nom: Côte de Helgeland, pays: "NO", type: [ile, littoral, nature], communes: [Vega, Herøy (Nordland), Alstahaug, Dønna, Træna, Lurøy, Rødøy]}
-- {id: svalbard, nom: Svalbard (Longyearbyen), pays: "NO", type: [nature, ile], communes: [Longyearbyen arealplanområde], geom_nuts: [NO0B2], sous_estimation: [croisieres]}
-- {id: trondheim, nom: Trondheim, pays: "NO", type: [ville, culturel], communes: [Trondheim - Tråante]}
-- {id: roros, nom: Røros, pays: "NO", type: [culturel, montagne], communes: [Røros - Rosse]}
-- {id: geirangerfjord, nom: Geirangerfjord, pays: "NO", type: [montagne, nature, littoral], communes: [Stranda, Fjord], sous_estimation: [croisieres, excursionnistes, camping-cars]}
-- {id: romsdal, nom: Romsdal et route de l'Atlantique, pays: "NO", type: [montagne, littoral, nature], communes: [Rauma, Molde, Hustadvika, Averøy], sous_estimation: [croisieres, camping-cars]}
-- {id: alesund, nom: Ålesund, pays: "NO", type: [ville, littoral], communes: [Ålesund], sous_estimation: [croisieres]}
-- {id: stryn, nom: Stryn et Loen (Nordfjord), pays: "NO", type: [montagne, nature], communes: [Stryn, Gloppen], sous_estimation: [croisieres, camping-cars]}
-- {id: sognefjord, nom: Sognefjord (Lustrafjord, Sogndal), pays: "NO", type: [montagne, nature, littoral], communes: [Luster, Sogndal, Vik, Årdal], sous_estimation: [camping-cars]}
-- {id: naeroyfjord, nom: Nærøyfjord, Flåm et Lærdal, pays: "NO", type: [montagne, nature, littoral], communes: [Aurland, Lærdal], sous_estimation: [croisieres, excursionnistes]}
-- {id: hardanger, nom: Hardangerfjord et Trolltunga, pays: "NO", type: [montagne, nature, littoral], communes: [Ullensvang, Eidfjord, Ulvik, Kvam], sous_estimation: [croisieres, camping-cars]}
-- {id: voss, nom: Voss, pays: "NO", type: [montagne, nature], communes: [Voss]}
-- {id: bergen, nom: Bergen, pays: "NO", type: [ville, culturel, littoral], communes: [Bergen], sous_estimation: [croisieres]}
-- {id: lysefjord, nom: Lysefjord et Preikestolen, pays: "NO", type: [montagne, nature, littoral], communes: [Strand, Sandnes, Hjelmeland], sous_estimation: [excursionnistes, croisieres]}
-- {id: stavanger, nom: Stavanger, pays: "NO", type: [ville, littoral], communes: [Stavanger], sous_estimation: [croisieres]}
-- {id: jotunheimen, nom: Jotunheimen (Lom, Vågå, Vang), pays: "NO", type: [montagne, nature], communes: [Lom, Vågå, Vang, Skjåk]}
-- {id: rondane, nom: Rondane et Dovrefjell, pays: "NO", type: [montagne, nature], communes: [Sel, Dovre, Folldal, Lesja]}
-- {id: hallingdal, nom: Hallingdal (Hemsedal, Geilo), pays: "NO", type: [montagne], communes: [Hemsedal, Hol, Gol, Ål]}
-- {id: trysil, nom: Trysil, pays: "NO", type: [montagne], communes: [Trysil]}
-- {id: lillehammer, nom: Lillehammer et Hafjell, pays: "NO", type: [montagne, ville], communes: [Lillehammer, Øyer, Ringebu]}
-- {id: telemark, nom: Rjukan et Haute-Telemark, pays: "NO", type: [montagne, nature], communes: [Tinn, Vinje, Seljord, Kviteseid]}
-- {id: setesdal, nom: Setesdal (Hovden), pays: "NO", type: [montagne, nature], communes: [Bykle, Valle, Bygland]}
-- {id: sorlandet, nom: Côte du Sørlandet, pays: "NO", type: [littoral], communes: [Kristiansand, Lillesand, Grimstad, Arendal, Tvedestrand, Risør]}
-- {id: oslo, nom: Oslo, pays: "NO", type: [ville, culturel], communes: [Oslo - Oslove], sous_estimation: [croisieres]}
+- {id: lofoten, nom: "Lofoten", pays: "NO", type: [ile, montagne, littoral, nature], communes: [Vågan, Vestvågøy, Flakstad, Moskenes, Værøy, Røst], sous_estimation: [camping-cars, croisieres, residences-secondaires]}
+- {id: vesteralen, nom: "Vesterålen", pays: "NO", type: [ile, montagne, littoral, nature], communes: [Hadsel, Bø, Øksnes, Sortland - Suortá, Andøy], sous_estimation: [camping-cars]}
+- {id: senja, nom: "Senja", pays: "NO", type: [ile, montagne, littoral, nature], communes: [Senja], sous_estimation: [camping-cars]}
+- {id: tromso, nom: "Tromsø", pays: "NO", type: [ville, littoral, nature], communes: [Tromsø], sous_estimation: [croisieres]}
+- {id: lyngen, nom: "Alpes de Lyngen", pays: "NO", type: [montagne, nature], communes: [Lyngen - Ivgu - Yykeä, Storfjord - Omasvuotna - Omasvuono, Gáivuotna - Kåfjord - Kaivuono]}
+- {id: nordkapp, nom: "Cap Nord", pays: "NO", type: [littoral, nature], communes: [Nordkapp], sous_estimation: [croisieres, camping-cars, excursionnistes]}
+- {id: alta, nom: "Alta", pays: "NO", type: [nature, culturel], communes: [Alta]}
+- {id: varanger, nom: "Varanger", pays: "NO", type: [littoral, nature], communes: [Vadsø, Vardø, Båtsfjord, Berlevåg, Unjárga - Nesseby, Sør-Varanger]}
+- {id: finnmarksvidda, nom: "Finnmarksvidda (Karasjok, Kautokeino)", pays: "NO", type: [nature, culturel], communes: [Kárásjohka - Karasjok, Guovdageaidnu - Kautokeino]}
+- {id: narvik, nom: "Narvik et Ofoten", pays: "NO", type: [montagne, nature], communes: [Narvik, Hábmer - Hamarøy, Evenes - Evenássi]}
+- {id: bodo, nom: "Bodø et Saltstraumen", pays: "NO", type: [ville, littoral, nature], communes: [Bodø, Gildeskål, Meløy]}
+- {id: helgeland, nom: "Côte de Helgeland", pays: "NO", type: [ile, littoral, nature], communes: [Vega, Herøy (Nordland), Alstahaug, Dønna, Træna, Lurøy, Rødøy]}
+- {id: svalbard, nom: "Svalbard (Longyearbyen)", pays: "NO", type: [nature, ile], communes: [Longyearbyen arealplanområde], geom_nuts: [NO0B2], sous_estimation: [croisieres]}
+- {id: trondheim, nom: "Trondheim", pays: "NO", type: [ville, culturel], communes: [Trondheim - Tråante]}
+- {id: roros, nom: "Røros", pays: "NO", type: [culturel, montagne], communes: [Røros - Rosse]}
+- {id: geirangerfjord, nom: "Geirangerfjord", pays: "NO", type: [montagne, nature, littoral], communes: [Stranda, Fjord], sous_estimation: [croisieres, excursionnistes, camping-cars]}
+- {id: romsdal, nom: "Romsdal et route de l'Atlantique", pays: "NO", type: [montagne, littoral, nature], communes: [Rauma, Molde, Hustadvika, Averøy], sous_estimation: [croisieres, camping-cars]}
+- {id: alesund, nom: "Ålesund", pays: "NO", type: [ville, littoral], communes: [Ålesund], sous_estimation: [croisieres]}
+- {id: stryn, nom: "Stryn et Loen (Nordfjord)", pays: "NO", type: [montagne, nature], communes: [Stryn, Gloppen], sous_estimation: [croisieres, camping-cars]}
+- {id: sognefjord, nom: "Sognefjord (Lustrafjord, Sogndal)", pays: "NO", type: [montagne, nature, littoral], communes: [Luster, Sogndal, Vik, Årdal], sous_estimation: [camping-cars]}
+- {id: naeroyfjord, nom: "Nærøyfjord, Flåm et Lærdal", pays: "NO", type: [montagne, nature, littoral], communes: [Aurland, Lærdal], sous_estimation: [croisieres, excursionnistes]}
+- {id: hardanger, nom: "Hardangerfjord et Trolltunga", pays: "NO", type: [montagne, nature, littoral], communes: [Ullensvang, Eidfjord, Ulvik, Kvam], sous_estimation: [croisieres, camping-cars]}
+- {id: voss, nom: "Voss", pays: "NO", type: [montagne, nature], communes: [Voss]}
+- {id: bergen, nom: "Bergen", pays: "NO", type: [ville, culturel, littoral], communes: [Bergen], sous_estimation: [croisieres]}
+- {id: lysefjord, nom: "Lysefjord et Preikestolen", pays: "NO", type: [montagne, nature, littoral], communes: [Strand, Sandnes, Hjelmeland], sous_estimation: [excursionnistes, croisieres]}
+- {id: stavanger, nom: "Stavanger", pays: "NO", type: [ville, littoral], communes: [Stavanger], sous_estimation: [croisieres]}
+- {id: jotunheimen, nom: "Jotunheimen (Lom, Vågå, Vang)", pays: "NO", type: [montagne, nature], communes: [Lom, Vågå, Vang, Skjåk]}
+- {id: rondane, nom: "Rondane et Dovrefjell", pays: "NO", type: [montagne, nature], communes: [Sel, Dovre, Folldal, Lesja]}
+- {id: hallingdal, nom: "Hallingdal (Hemsedal, Geilo)", pays: "NO", type: [montagne], communes: [Hemsedal, Hol, Gol, Ål]}
+- {id: trysil, nom: "Trysil", pays: "NO", type: [montagne], communes: [Trysil]}
+- {id: lillehammer, nom: "Lillehammer et Hafjell", pays: "NO", type: [montagne, ville], communes: [Lillehammer, Øyer, Ringebu]}
+- {id: telemark, nom: "Rjukan et Haute-Telemark", pays: "NO", type: [montagne, nature], communes: [Tinn, Vinje, Seljord, Kviteseid]}
+- {id: setesdal, nom: "Setesdal (Hovden)", pays: "NO", type: [montagne, nature], communes: [Bykle, Valle, Bygland]}
+- {id: sorlandet, nom: "Côte du Sørlandet", pays: "NO", type: [littoral], communes: [Kristiansand, Lillesand, Grimstad, Arendal, Tvedestrand, Risør]}
+- {id: oslo, nom: "Oslo", pays: "NO", type: [ville, culturel], communes: [Oslo - Oslove], sous_estimation: [croisieres]}
 
 # ───────────────────────── SUÈDE, FINLANDE, ISLANDE, DANEMARK, FÉROÉ ─────────────────────────
-- {id: laponie-suedoise, nom: Laponie suédoise (Norrbotten), pays: SE, type: [nature, montagne], nuts: [SE332], approx: true}
-- {id: jamtland, nom: Jämtland (Åre), pays: SE, type: [montagne, nature], nuts: [SE322]}
-- {id: dalarna, nom: Dalarna, pays: SE, type: [nature, montagne], nuts: [SE312]}
-- {id: vasterbotten, nom: Västerbotten, pays: SE, type: [nature], nuts: [SE331]}
-- {id: hoga-kusten, nom: Haute Côte (Västernorrland), pays: SE, type: [littoral, nature], nuts: [SE321]}
-- {id: gotland, nom: Gotland, pays: SE, type: [ile, littoral, culturel], nuts: [SE214]}
-- {id: oland-kalmar, nom: Öland et Kalmar, pays: SE, type: [ile, littoral], nuts: [SE213]}
-- {id: cote-ouest-suede, nom: Côte ouest suédoise (Västra Götaland), pays: SE, type: [littoral], nuts: [SE232], approx: true}
-- {id: varmland, nom: Värmland, pays: SE, type: [nature], nuts: [SE311]}
-- {id: stockholm, nom: Stockholm et archipel, pays: SE, type: [ville, ile], nuts: [SE110], sous_estimation: [croisieres]}
-- {id: laponie-finlandaise, nom: Laponie finlandaise, pays: FI, type: [nature, montagne], nuts: [FI1D7]}
-- {id: kainuu, nom: Kainuu, pays: FI, type: [nature], nuts: [FI1D8]}
-- {id: lacs-finlandais, nom: Région des lacs (Savo, Carélie), pays: FI, type: [nature], nuts: [FI1DA, FI1DB, FI1DC]}
-- {id: aland, nom: Åland, pays: FI, type: [ile, littoral], nuts: [FI200]}
-- {id: helsinki, nom: Helsinki, pays: FI, type: [ville], nuts: [FI1B1], sous_estimation: [croisieres]}
-- {id: islande-hors-capitale, nom: Islande (hors Reykjavik), pays: IS, type: [nature, montagne, ile], nuts: [IS002], sous_estimation: [camping-cars, croisieres]}
-- {id: reykjavik, nom: Reykjavik et région capitale, pays: IS, type: [ville], nuts: [IS001], sous_estimation: [croisieres]}
-- {id: cercle-dor, nom: Cercle d'or (Bláskógabyggð), pays: IS, type: [nature], communes: [Bláskógabyggð], contexte: IS002, sous_estimation: [excursionnistes]}
-- {id: copenhague, nom: Copenhague, pays: DK, type: [ville, culturel], nuts: [DK011], sous_estimation: [croisieres]}
-- {id: bornholm, nom: Bornholm, pays: DK, type: [ile, littoral], nuts: [DK014]}
-- {id: skagen, nom: Jutland du Nord (Skagen), pays: DK, type: [littoral], nuts: [DK050], approx: true}
-- {id: jutland-ouest, nom: Côte ouest du Jutland, pays: DK, type: [littoral], nuts: [DK041]}
-- {id: feroe, nom: Îles Féroé, pays: FO, type: [ile, nature, littoral], cntr: FO}
+- {id: laponie-suedoise, nom: "Laponie suédoise (Norrbotten)", pays: SE, type: [nature, montagne], nuts: [SE332], approx: true}
+- {id: jamtland, nom: "Jämtland (Åre)", pays: SE, type: [montagne, nature], nuts: [SE322]}
+- {id: dalarna, nom: "Dalarna", pays: SE, type: [nature, montagne], nuts: [SE312]}
+- {id: vasterbotten, nom: "Västerbotten", pays: SE, type: [nature], nuts: [SE331]}
+- {id: hoga-kusten, nom: "Haute Côte (Västernorrland)", pays: SE, type: [littoral, nature], nuts: [SE321]}
+- {id: gotland, nom: "Gotland", pays: SE, type: [ile, littoral, culturel], nuts: [SE214]}
+- {id: oland-kalmar, nom: "Öland et Kalmar", pays: SE, type: [ile, littoral], nuts: [SE213]}
+- {id: cote-ouest-suede, nom: "Côte ouest suédoise (Västra Götaland)", pays: SE, type: [littoral], nuts: [SE232], approx: true}
+- {id: varmland, nom: "Värmland", pays: SE, type: [nature], nuts: [SE311]}
+- {id: stockholm, nom: "Stockholm et archipel", pays: SE, type: [ville, ile], nuts: [SE110], sous_estimation: [croisieres]}
+- {id: laponie-finlandaise, nom: "Laponie finlandaise", pays: FI, type: [nature, montagne], nuts: [FI1D7]}
+- {id: kainuu, nom: "Kainuu", pays: FI, type: [nature], nuts: [FI1D8]}
+- {id: lacs-finlandais, nom: "Région des lacs (Savo, Carélie)", pays: FI, type: [nature], nuts: [FI1DA, FI1DB, FI1DC]}
+- {id: aland, nom: "Åland", pays: FI, type: [ile, littoral], nuts: [FI200]}
+- {id: helsinki, nom: "Helsinki", pays: FI, type: [ville], nuts: [FI1B1], sous_estimation: [croisieres]}
+- {id: islande-hors-capitale, nom: "Islande (hors Reykjavik)", pays: IS, type: [nature, montagne, ile], nuts: [IS002], sous_estimation: [camping-cars, croisieres]}
+- {id: reykjavik, nom: "Reykjavik et région capitale", pays: IS, type: [ville], nuts: [IS001], sous_estimation: [croisieres]}
+- {id: cercle-dor, nom: "Cercle d'or (Bláskógabyggð)", pays: IS, type: [nature], communes: [Bláskógabyggð], contexte: IS002, sous_estimation: [excursionnistes]}
+- {id: copenhague, nom: "Copenhague", pays: DK, type: [ville, culturel], nuts: [DK011], sous_estimation: [croisieres]}
+- {id: bornholm, nom: "Bornholm", pays: DK, type: [ile, littoral], nuts: [DK014]}
+- {id: skagen, nom: "Jutland du Nord (Skagen)", pays: DK, type: [littoral], nuts: [DK050], approx: true}
+- {id: jutland-ouest, nom: "Côte ouest du Jutland", pays: DK, type: [littoral], nuts: [DK041]}
+- {id: feroe, nom: "Îles Féroé", pays: FO, type: [ile, nature, littoral], cntr: FO}
 
 # ───────────────────────── ROYAUME-UNI (géométrie seule) ─────────────────────────
-- {id: skye, nom: Île de Skye, Lochaber et Argyll, pays: UK, type: [ile, montagne, nature], nuts2021: [UKM63], sous_estimation: [camping-cars, excursionnistes]}
-- {id: highlands-nord, nom: Highlands du Nord (NC500), pays: UK, type: [montagne, nature, littoral], nuts2021: [UKM61], sous_estimation: [camping-cars]}
-- {id: cairngorms, nom: Inverness et Cairngorms, pays: UK, type: [montagne, nature], nuts2021: [UKM62]}
-- {id: hebrides, nom: Hébrides extérieures, pays: UK, type: [ile, nature], nuts2021: [UKM64]}
-- {id: orcades-shetland, nom: Orcades et Shetland, pays: UK, type: [ile, nature], nuts2021: [UKM65, UKM66], sous_estimation: [croisieres]}
+- {id: skye, nom: "Île de Skye, Lochaber et Argyll", pays: UK, type: [ile, montagne, nature], nuts2021: [UKM63], sous_estimation: [camping-cars, excursionnistes]}
+- {id: highlands-nord, nom: "Highlands du Nord (NC500)", pays: UK, type: [montagne, nature, littoral], nuts2021: [UKM61], sous_estimation: [camping-cars]}
+- {id: cairngorms, nom: "Inverness et Cairngorms", pays: UK, type: [montagne, nature], nuts2021: [UKM62]}
+- {id: hebrides, nom: "Hébrides extérieures", pays: UK, type: [ile, nature], nuts2021: [UKM64]}
+- {id: orcades-shetland, nom: "Orcades et Shetland", pays: UK, type: [ile, nature], nuts2021: [UKM65, UKM66], sous_estimation: [croisieres]}
 
 # ───────────────────────── ALPES ─────────────────────────
-- {id: dolomites, nom: Dolomites (provinces de Bolzano, Trente, Belluno), pays: IT, type: [montagne], nuts: [ITH10, ITH20, ITH33], approx: true, sous_estimation: [excursionnistes, camping-cars]}
-- {id: cortina, nom: Cortina d'Ampezzo, pays: IT, type: [montagne], communes: ["Cortina d'Ampezzo"], contexte: ITH33, sous_estimation: [excursionnistes]}
-- {id: val-d-aoste, nom: Vallée d'Aoste, pays: IT, type: [montagne], nuts: [ITC20]}
-- {id: valtellina, nom: Valteline et Livigno, pays: IT, type: [montagne], nuts: [ITC44]}
-- {id: lac-de-come, nom: Lac de Côme, pays: IT, type: [nature, culturel], nuts: [ITC42], approx: true, sous_estimation: [excursionnistes]}
-- {id: lac-majeur, nom: Lac Majeur (Verbano-Cusio-Ossola), pays: IT, type: [nature, montagne], nuts: [ITC14]}
-- {id: tyrol-oberland, nom: Tyrol – Oberland (Ötztal, Paznaun), pays: AT, type: [montagne], nuts: [AT334]}
-- {id: tyrol-unterland, nom: Tyrol – Unterland (Zillertal, Kitzbühel), pays: AT, type: [montagne], nuts: [AT335]}
-- {id: innsbruck, nom: Innsbruck et environs, pays: AT, type: [montagne, ville], nuts: [AT332]}
-- {id: tyrol-oriental, nom: Tyrol oriental, pays: AT, type: [montagne, nature], nuts: [AT333]}
-- {id: ausserfern, nom: Außerfern (Reutte), pays: AT, type: [montagne], nuts: [AT331]}
-- {id: pinzgau-pongau, nom: Pinzgau et Pongau (Zell am See, Gastein), pays: AT, type: [montagne], nuts: [AT322]}
-- {id: salzbourg, nom: Salzbourg et environs, pays: AT, type: [ville, culturel], nuts: [AT323]}
-- {id: lungau, nom: Lungau, pays: AT, type: [montagne, nature], nuts: [AT321]}
-- {id: salzkammergut, nom: Salzkammergut (Traunviertel), pays: AT, type: [montagne, nature], nuts: [AT315], approx: true}
-- {id: hallstatt, nom: Hallstatt, pays: AT, type: [culturel, montagne], communes: [Hallstatt], contexte: AT315, sous_estimation: [excursionnistes]}
-- {id: vorarlberg-montagne, nom: Vorarlberg (Montafon, Bregenzerwald), pays: AT, type: [montagne], nuts: [AT341]}
-- {id: carinthie-haute, nom: Haute-Carinthie (lacs, Grossglockner sud), pays: AT, type: [montagne, nature], nuts: [AT212]}
-- {id: schladming, nom: Liezen (Schladming, Dachstein), pays: AT, type: [montagne], nuts: [AT222]}
-- {id: vienne, nom: Vienne, pays: AT, type: [ville, culturel], nuts: [AT130]}
-- {id: valais, nom: Valais (Zermatt, Verbier), pays: CH, type: [montagne], nuts: [CH012]}
-- {id: grisons, nom: Grisons (Engadine, Davos), pays: CH, type: [montagne], nuts: [CH056]}
-- {id: oberland-bernois, nom: Canton de Berne (Oberland), pays: CH, type: [montagne], nuts: [CH021], approx: true}
-- {id: tessin, nom: Tessin, pays: CH, type: [montagne, nature], nuts: [CH070]}
-- {id: uri, nom: Uri, pays: CH, type: [montagne], nuts: [CH062]}
-- {id: lucerne, nom: Lucerne, pays: CH, type: [ville, montagne], nuts: [CH061], sous_estimation: [excursionnistes]}
-- {id: obwald-nidwald, nom: Obwald et Nidwald (Engelberg), pays: CH, type: [montagne], nuts: [CH064, CH065]}
-- {id: geneve, nom: Genève, pays: CH, type: [ville], nuts: [CH013]}
-- {id: zurich, nom: Zurich, pays: CH, type: [ville], nuts: [CH040]}
-- {id: savoie, nom: Savoie (Tarentaise, Maurienne), pays: FR, type: [montagne], nuts: [FRK27]}
-- {id: haute-savoie, nom: Haute-Savoie (Mont-Blanc, Chamonix), pays: FR, type: [montagne], nuts: [FRK28], sous_estimation: [excursionnistes]}
-- {id: hautes-alpes, nom: Hautes-Alpes (Écrins, Queyras), pays: FR, type: [montagne, nature], nuts: [FRL02]}
-- {id: isere, nom: Isère (Oisans, Vercors), pays: FR, type: [montagne], nuts: [FRK24], approx: true}
-- {id: alpes-haute-provence, nom: Alpes-de-Haute-Provence (Verdon), pays: FR, type: [montagne, nature], nuts: [FRL01], sous_estimation: [excursionnistes]}
-- {id: berchtesgaden, nom: Berchtesgadener Land, pays: DE, type: [montagne], nuts: [DE215], sous_estimation: [excursionnistes]}
-- {id: garmisch, nom: Garmisch-Partenkirchen, pays: DE, type: [montagne], nuts: [DE21D], sous_estimation: [excursionnistes]}
-- {id: oberallgau, nom: Oberallgäu, pays: DE, type: [montagne], nuts: [DE27E]}
-- {id: gorenjska, nom: Gorenjska (Bled, Triglav), pays: SI, type: [montagne, nature], nuts: [SI042], sous_estimation: [excursionnistes]}
-- {id: soca, nom: Vallée de la Soča (Goriška), pays: SI, type: [montagne, nature], nuts: [SI043]}
+- {id: dolomites, nom: "Dolomites (provinces de Bolzano, Trente, Belluno)", pays: IT, type: [montagne], nuts: [ITH10, ITH20, ITH33], approx: true, sous_estimation: [excursionnistes, camping-cars]}
+- {id: cortina, nom: "Cortina d'Ampezzo", pays: IT, type: [montagne], communes: ["Cortina d'Ampezzo"], contexte: ITH33, sous_estimation: [excursionnistes]}
+- {id: val-d-aoste, nom: "Vallée d'Aoste", pays: IT, type: [montagne], nuts: [ITC20]}
+- {id: valtellina, nom: "Valteline et Livigno", pays: IT, type: [montagne], nuts: [ITC44]}
+- {id: lac-de-come, nom: "Lac de Côme", pays: IT, type: [nature, culturel], nuts: [ITC42], approx: true, sous_estimation: [excursionnistes]}
+- {id: lac-majeur, nom: "Lac Majeur (Verbano-Cusio-Ossola)", pays: IT, type: [nature, montagne], nuts: [ITC14]}
+- {id: tyrol-oberland, nom: "Tyrol – Oberland (Ötztal, Paznaun)", pays: AT, type: [montagne], nuts: [AT334]}
+- {id: tyrol-unterland, nom: "Tyrol – Unterland (Zillertal, Kitzbühel)", pays: AT, type: [montagne], nuts: [AT335]}
+- {id: innsbruck, nom: "Innsbruck et environs", pays: AT, type: [montagne, ville], nuts: [AT332]}
+- {id: tyrol-oriental, nom: "Tyrol oriental", pays: AT, type: [montagne, nature], nuts: [AT333]}
+- {id: ausserfern, nom: "Außerfern (Reutte)", pays: AT, type: [montagne], nuts: [AT331]}
+- {id: pinzgau-pongau, nom: "Pinzgau et Pongau (Zell am See, Gastein)", pays: AT, type: [montagne], nuts: [AT322]}
+- {id: salzbourg, nom: "Salzbourg et environs", pays: AT, type: [ville, culturel], nuts: [AT323]}
+- {id: lungau, nom: "Lungau", pays: AT, type: [montagne, nature], nuts: [AT321]}
+- {id: salzkammergut, nom: "Salzkammergut (Traunviertel)", pays: AT, type: [montagne, nature], nuts: [AT315], approx: true}
+- {id: hallstatt, nom: "Hallstatt", pays: AT, type: [culturel, montagne], communes: [Hallstatt], contexte: AT315, sous_estimation: [excursionnistes]}
+- {id: vorarlberg-montagne, nom: "Vorarlberg (Montafon, Bregenzerwald)", pays: AT, type: [montagne], nuts: [AT341]}
+- {id: carinthie-haute, nom: "Haute-Carinthie (lacs, Grossglockner sud)", pays: AT, type: [montagne, nature], nuts: [AT212]}
+- {id: schladming, nom: "Liezen (Schladming, Dachstein)", pays: AT, type: [montagne], nuts: [AT222]}
+- {id: vienne, nom: "Vienne", pays: AT, type: [ville, culturel], nuts: [AT130]}
+- {id: valais, nom: "Valais (Zermatt, Verbier)", pays: CH, type: [montagne], nuts: [CH012]}
+- {id: grisons, nom: "Grisons (Engadine, Davos)", pays: CH, type: [montagne], nuts: [CH056]}
+- {id: oberland-bernois, nom: "Canton de Berne (Oberland)", pays: CH, type: [montagne], nuts: [CH021], approx: true}
+- {id: tessin, nom: "Tessin", pays: CH, type: [montagne, nature], nuts: [CH070]}
+- {id: uri, nom: "Uri", pays: CH, type: [montagne], nuts: [CH062]}
+- {id: lucerne, nom: "Lucerne", pays: CH, type: [ville, montagne], nuts: [CH061], sous_estimation: [excursionnistes]}
+- {id: obwald-nidwald, nom: "Obwald et Nidwald (Engelberg)", pays: CH, type: [montagne], nuts: [CH064, CH065]}
+- {id: geneve, nom: "Genève", pays: CH, type: [ville], nuts: [CH013]}
+- {id: zurich, nom: "Zurich", pays: CH, type: [ville], nuts: [CH040]}
+- {id: savoie, nom: "Savoie (Tarentaise, Maurienne)", pays: FR, type: [montagne], nuts: [FRK27]}
+- {id: haute-savoie, nom: "Haute-Savoie (Mont-Blanc, Chamonix)", pays: FR, type: [montagne], nuts: [FRK28], sous_estimation: [excursionnistes]}
+- {id: hautes-alpes, nom: "Hautes-Alpes (Écrins, Queyras)", pays: FR, type: [montagne, nature], nuts: [FRL02]}
+- {id: isere, nom: "Isère (Oisans, Vercors)", pays: FR, type: [montagne], nuts: [FRK24], approx: true}
+- {id: alpes-haute-provence, nom: "Alpes-de-Haute-Provence (Verdon)", pays: FR, type: [montagne, nature], nuts: [FRL01], sous_estimation: [excursionnistes]}
+- {id: berchtesgaden, nom: "Berchtesgadener Land", pays: DE, type: [montagne], nuts: [DE215], sous_estimation: [excursionnistes]}
+- {id: garmisch, nom: "Garmisch-Partenkirchen", pays: DE, type: [montagne], nuts: [DE21D], sous_estimation: [excursionnistes]}
+- {id: oberallgau, nom: "Oberallgäu", pays: DE, type: [montagne], nuts: [DE27E]}
+- {id: gorenjska, nom: "Gorenjska (Bled, Triglav)", pays: SI, type: [montagne, nature], nuts: [SI042], sous_estimation: [excursionnistes]}
+- {id: soca, nom: "Vallée de la Soča (Goriška)", pays: SI, type: [montagne, nature], nuts: [SI043]}
 
 # ───────────────────────── PYRÉNÉES, MASSIFS IBÉRIQUES ET CENTRAUX ─────────────────────────
-- {id: pyrenees-atlantiques, nom: Pyrénées-Atlantiques (Pays basque, Béarn), pays: FR, type: [montagne, littoral], nuts: [FRI15]}
-- {id: hautes-pyrenees, nom: Hautes-Pyrénées (Gavarnie, Lourdes), pays: FR, type: [montagne], nuts: [FRJ26]}
-- {id: ariege, nom: Ariège, pays: FR, type: [montagne, nature], nuts: [FRJ21]}
-- {id: pyrenees-orientales, nom: Pyrénées-Orientales, pays: FR, type: [montagne, littoral], nuts: [FRJ15]}
-- {id: huesca, nom: Pyrénées aragonaises (Huesca, Ordesa), pays: ES, type: [montagne, nature], nuts: [ES241]}
-- {id: lleida, nom: Pyrénées catalanes (Lleida, Aigüestortes), pays: ES, type: [montagne, nature], nuts: [ES513]}
-- {id: picos-de-europa, nom: Picos de Europa (Asturies, Cantabrie), pays: ES, type: [montagne, nature, littoral], nuts: [ES120, ES130], approx: true}
-- {id: navarre, nom: Navarre, pays: ES, type: [montagne, culturel], nuts: [ES220]}
-- {id: serra-da-estrela, nom: Serra da Estrela, pays: PT, type: [montagne, nature], nuts: [PT196]}
-- {id: peneda-geres, nom: Alto Minho (Peneda-Gerês), pays: PT, type: [montagne, nature], nuts: [PT111]}
-- {id: cantal, nom: Cantal (volcans), pays: FR, type: [montagne, nature], nuts: [FRK12]}
-- {id: puy-de-dome, nom: Puy-de-Dôme (chaîne des Puys), pays: FR, type: [montagne, nature], nuts: [FRK14]}
-- {id: cevennes, nom: Lozère (Cévennes, Aubrac), pays: FR, type: [montagne, nature], nuts: [FRJ14]}
-- {id: jura, nom: Jura, pays: FR, type: [montagne, nature], nuts: [FRC22]}
-- {id: tatras-polonaises, nom: Tatras polonaises (Zakopane), pays: PL, type: [montagne], nuts: [PL219], sous_estimation: [excursionnistes]}
-- {id: tatras-slovaques, nom: Hautes Tatras (Prešov), pays: SK, type: [montagne], nuts: [SK041], approx: true}
-- {id: suisse-saxonne, nom: Suisse saxonne, pays: DE, type: [montagne, nature], nuts: [DED2F]}
-- {id: foret-noire, nom: Forêt-Noire (Breisgau-Hochschwarzwald), pays: DE, type: [montagne, nature], nuts: [DE132]}
-- {id: harz, nom: Harz, pays: DE, type: [montagne, nature], nuts: [DEE09]}
-- {id: brasov, nom: Brașov (Carpates), pays: RO, type: [montagne, culturel], nuts: [RO122]}
-- {id: maramures, nom: Maramureș, pays: RO, type: [culturel, montagne], nuts: [RO114]}
-- {id: bansko, nom: Pirin et Rila (Blagoevgrad), pays: BG, type: [montagne], nuts: [BG413]}
-- {id: montenegro, nom: Monténégro, pays: ME, type: [montagne, littoral], nuts: [ME000], approx: true}
+- {id: pyrenees-atlantiques, nom: "Pyrénées-Atlantiques (Pays basque, Béarn)", pays: FR, type: [montagne, littoral], nuts: [FRI15]}
+- {id: hautes-pyrenees, nom: "Hautes-Pyrénées (Gavarnie, Lourdes)", pays: FR, type: [montagne], nuts: [FRJ26]}
+- {id: ariege, nom: "Ariège", pays: FR, type: [montagne, nature], nuts: [FRJ21]}
+- {id: pyrenees-orientales, nom: "Pyrénées-Orientales", pays: FR, type: [montagne, littoral], nuts: [FRJ15]}
+- {id: huesca, nom: "Pyrénées aragonaises (Huesca, Ordesa)", pays: ES, type: [montagne, nature], nuts: [ES241]}
+- {id: lleida, nom: "Pyrénées catalanes (Lleida, Aigüestortes)", pays: ES, type: [montagne, nature], nuts: [ES513]}
+- {id: picos-de-europa, nom: "Picos de Europa (Asturies, Cantabrie)", pays: ES, type: [montagne, nature, littoral], nuts: [ES120, ES130], approx: true}
+- {id: navarre, nom: "Navarre", pays: ES, type: [montagne, culturel], nuts: [ES220]}
+- {id: serra-da-estrela, nom: "Serra da Estrela", pays: PT, type: [montagne, nature], nuts: [PT196]}
+- {id: peneda-geres, nom: "Alto Minho (Peneda-Gerês)", pays: PT, type: [montagne, nature], nuts: [PT111]}
+- {id: cantal, nom: "Cantal (volcans)", pays: FR, type: [montagne, nature], nuts: [FRK12]}
+- {id: puy-de-dome, nom: "Puy-de-Dôme (chaîne des Puys)", pays: FR, type: [montagne, nature], nuts: [FRK14]}
+- {id: cevennes, nom: "Lozère (Cévennes, Aubrac)", pays: FR, type: [montagne, nature], nuts: [FRJ14]}
+- {id: jura, nom: "Jura", pays: FR, type: [montagne, nature], nuts: [FRC22]}
+- {id: tatras-polonaises, nom: "Tatras polonaises (Zakopane)", pays: PL, type: [montagne], nuts: [PL219], sous_estimation: [excursionnistes]}
+- {id: tatras-slovaques, nom: "Hautes Tatras (Prešov)", pays: SK, type: [montagne], nuts: [SK041], approx: true}
+- {id: suisse-saxonne, nom: "Suisse saxonne", pays: DE, type: [montagne, nature], nuts: [DED2F]}
+- {id: foret-noire, nom: "Forêt-Noire (Breisgau-Hochschwarzwald)", pays: DE, type: [montagne, nature], nuts: [DE132]}
+- {id: harz, nom: "Harz", pays: DE, type: [montagne, nature], nuts: [DEE09]}
+- {id: brasov, nom: "Brașov (Carpates)", pays: RO, type: [montagne, culturel], nuts: [RO122]}
+- {id: maramures, nom: "Maramureș", pays: RO, type: [culturel, montagne], nuts: [RO114]}
+- {id: bansko, nom: "Pirin et Rila (Blagoevgrad)", pays: BG, type: [montagne], nuts: [BG413]}
+- {id: montenegro, nom: "Monténégro", pays: ME, type: [montagne, littoral], nuts: [ME000], approx: true}
 
 # ───────────────────────── LITTORAUX ET ÎLES MÉDITERRANÉENS ─────────────────────────
-- {id: cinque-terre, nom: Cinque Terre, pays: IT, type: [littoral, culturel], communes: [Monterosso al Mare, Vernazza, Riomaggiore], contexte: ITC34, sous_estimation: [excursionnistes, croisieres]}
-- {id: la-spezia, nom: Riviera de La Spezia, pays: IT, type: [littoral], nuts: [ITC34], sous_estimation: [excursionnistes, croisieres]}
-- {id: genes-portofino, nom: Gênes et Portofino, pays: IT, type: [littoral, ville], nuts: [ITC33], sous_estimation: [croisieres]}
-- {id: riviera-ponente, nom: Riviera ligure du Ponant (Savone, Imperia), pays: IT, type: [littoral], nuts: [ITC31, ITC32]}
-- {id: cote-amalfitaine, nom: Côte amalfitaine, pays: IT, type: [littoral, culturel], communes: [Amalfi, Positano, Ravello, Praiano, Atrani, Maiori, Minori, Conca dei Marini, Furore, Cetara, Scala, Tramonti, Vietri sul Mare], contexte: ITF35, sous_estimation: [excursionnistes, croisieres]}
-- {id: salerne-cilento, nom: Salerne et Cilento, pays: IT, type: [littoral, nature], nuts: [ITF35]}
-- {id: naples-capri, nom: Naples, Capri et Sorrente, pays: IT, type: [ville, littoral, culturel], nuts: [ITF33], sous_estimation: [croisieres, excursionnistes]}
-- {id: venise, nom: Venise et sa lagune, pays: IT, type: [ville, culturel, littoral], nuts: [ITH35], sous_estimation: [excursionnistes, croisieres]}
-- {id: florence, nom: Florence, pays: IT, type: [ville, culturel], nuts: [ITI14], sous_estimation: [excursionnistes]}
-- {id: sienne-chianti, nom: Sienne et Chianti, pays: IT, type: [culturel, nature], nuts: [ITI19]}
-- {id: elbe-livourne, nom: Livourne et île d'Elbe, pays: IT, type: [ile, littoral], nuts: [ITI16]}
-- {id: rome, nom: Rome, pays: IT, type: [ville, culturel], nuts: [ITI43], sous_estimation: [excursionnistes]}
-- {id: ombrie, nom: Ombrie, pays: IT, type: [culturel, nature], nuts: [ITI2]}
-- {id: pouilles, nom: Pouilles, pays: IT, type: [littoral, culturel], nuts: [ITF4]}
-- {id: salento, nom: Salento (Lecce), pays: IT, type: [littoral], nuts: [ITF45]}
-- {id: matera, nom: Matera, pays: IT, type: [culturel], nuts: [ITF52]}
-- {id: tropea, nom: Côte des Dieux (Vibo Valentia, Tropea), pays: IT, type: [littoral], nuts: [ITF64]}
-- {id: sicile, nom: Sicile, pays: IT, type: [ile, littoral, culturel], nuts: [ITG1]}
-- {id: sardaigne, nom: Sardaigne, pays: IT, type: [ile, littoral], nuts: [ITG2]}
-- {id: sardaigne-nord, nom: Nord de la Sardaigne (Costa Smeralda), pays: IT, type: [ile, littoral], nuts: [ITG2D]}
-- {id: rimini, nom: Riviera romagnole (Rimini), pays: IT, type: [littoral], nuts: [ITH59]}
-- {id: cote-d-azur, nom: Côte d'Azur (Alpes-Maritimes), pays: FR, type: [littoral, ville], nuts: [FRL03], sous_estimation: [croisieres, residences-secondaires]}
-- {id: var, nom: Var (Saint-Tropez, Porquerolles), pays: FR, type: [littoral], nuts: [FRL05], sous_estimation: [residences-secondaires, excursionnistes]}
-- {id: marseille-calanques, nom: Marseille et Calanques, pays: FR, type: [littoral, ville], nuts: [FRL04], sous_estimation: [croisieres, excursionnistes]}
-- {id: luberon, nom: Vaucluse (Luberon, Ventoux), pays: FR, type: [culturel, nature], nuts: [FRL06]}
-- {id: corse, nom: Corse, pays: FR, type: [ile, montagne, littoral], nuts: [FRM0], sous_estimation: [camping-cars, residences-secondaires]}
-- {id: herault, nom: Hérault, pays: FR, type: [littoral], nuts: [FRJ13]}
-- {id: ardeche, nom: Ardèche, pays: FR, type: [nature], nuts: [FRK22], sous_estimation: [excursionnistes]}
-- {id: majorque, nom: Majorque, pays: ES, type: [ile, littoral], nuts: [ES532], sous_estimation: [croisieres]}
-- {id: ibiza, nom: Ibiza et Formentera, pays: ES, type: [ile, littoral], nuts: [ES531]}
-- {id: minorque, nom: Minorque, pays: ES, type: [ile, littoral], nuts: [ES533]}
-- {id: baleares, nom: Îles Baléares, pays: ES, type: [ile, littoral], nuts: [ES53]}
-- {id: costa-brava, nom: Costa Brava (Gérone), pays: ES, type: [littoral], nuts: [ES512]}
-- {id: barcelone, nom: Barcelone, pays: ES, type: [ville, culturel], nuts: [ES511], sous_estimation: [croisieres]}
-- {id: costa-blanca, nom: Costa Blanca (Alicante), pays: ES, type: [littoral], nuts: [ES521], sous_estimation: [residences-secondaires]}
-- {id: valence, nom: Valence, pays: ES, type: [ville, littoral], nuts: [ES523]}
-- {id: costa-del-sol, nom: Costa del Sol (Malaga), pays: ES, type: [littoral], nuts: [ES617], sous_estimation: [residences-secondaires]}
-- {id: grenade, nom: Grenade et Sierra Nevada, pays: ES, type: [culturel, montagne], nuts: [ES614]}
-- {id: seville, nom: Séville, pays: ES, type: [ville, culturel], nuts: [ES618]}
-- {id: cadix, nom: Cadix (Costa de la Luz), pays: ES, type: [littoral], nuts: [ES612]}
-- {id: madrid, nom: Madrid, pays: ES, type: [ville, culturel], nuts: [ES300]}
-- {id: dubrovnik, nom: Dubrovnik et Neretva, pays: HR, type: [littoral, culturel], nuts: [HR037], sous_estimation: [croisieres, excursionnistes]}
-- {id: split-dalmatie, nom: Split et Dalmatie centrale, pays: HR, type: [littoral, ile], nuts: [HR035], sous_estimation: [croisieres]}
-- {id: istrie, nom: Istrie, pays: HR, type: [littoral], nuts: [HR036]}
-- {id: kvarner, nom: Kvarner (Rijeka, Krk), pays: HR, type: [littoral, ile], nuts: [HR031]}
-- {id: zadar, nom: Zadar, pays: HR, type: [littoral, ile], nuts: [HR033]}
-- {id: sibenik, nom: Šibenik et Krka, pays: HR, type: [littoral, nature], nuts: [HR034]}
-- {id: plitvice-lika, nom: Lika (Plitvice), pays: HR, type: [nature, montagne], nuts: [HR032], sous_estimation: [excursionnistes]}
-- {id: cote-slovene, nom: Côte slovène et Karst, pays: SI, type: [littoral], nuts: [SI044]}
-- {id: cyclades, nom: Cyclades (Santorin, Mykonos, Naxos), pays: EL, type: [ile, littoral, culturel], nuts: [EL422], sous_estimation: [croisieres]}
-- {id: dodecanese, nom: Dodécanèse (Rhodes, Kos), pays: EL, type: [ile, littoral], nuts: [EL421], sous_estimation: [croisieres]}
-- {id: crete, nom: Crète, pays: EL, type: [ile, littoral, montagne], nuts: [EL43]}
-- {id: la-canee, nom: La Canée (Crète ouest), pays: EL, type: [ile, littoral, montagne], nuts: [EL434]}
-- {id: corfou, nom: Corfou, pays: EL, type: [ile, littoral], nuts: [EL622], sous_estimation: [croisieres]}
-- {id: zante, nom: Zante, pays: EL, type: [ile, littoral], nuts: [EL621]}
-- {id: cephalonie, nom: Céphalonie et Ithaque, pays: EL, type: [ile, littoral], nuts: [EL623]}
-- {id: lefkada, nom: Lefkada, pays: EL, type: [ile, littoral], nuts: [EL624]}
-- {id: chalcidique, nom: Chalcidique, pays: EL, type: [littoral], nuts: [EL527]}
-- {id: athenes, nom: Athènes (centre), pays: EL, type: [ville, culturel], nuts: [EL303], sous_estimation: [croisieres]}
-- {id: meteores, nom: Météores (Trikala, Karditsa), pays: EL, type: [culturel, montagne], nuts: [EL611], sous_estimation: [excursionnistes]}
-- {id: peloponnese-sud, nom: Péloponnèse sud (Laconie, Messénie), pays: EL, type: [littoral, culturel], nuts: [EL653]}
-- {id: pelion, nom: Pélion et Sporades (Magnésie), pays: EL, type: [montagne, ile, littoral], nuts: [EL613]}
-- {id: zagori, nom: Zagori et Épire (Ioannina), pays: EL, type: [montagne, nature], nuts: [EL543]}
-- {id: thassos, nom: Thassos et Kavala, pays: EL, type: [ile, littoral], nuts: [EL515]}
-- {id: malte, nom: Malte, pays: MT, type: [ile, littoral, culturel], nuts: [MT001], sous_estimation: [croisieres]}
-- {id: gozo, nom: Gozo et Comino, pays: MT, type: [ile, littoral], nuts: [MT002]}
-- {id: chypre, nom: Chypre, pays: CY, type: [ile, littoral], nuts: [CY000]}
-- {id: varna, nom: Varna (mer Noire), pays: BG, type: [littoral], nuts: [BG331]}
-- {id: bourgas, nom: Bourgas (Sunny Beach), pays: BG, type: [littoral], nuts: [BG341]}
-- {id: delta-danube, nom: Delta du Danube (Tulcea), pays: RO, type: [nature], nuts: [RO225]}
+- {id: cinque-terre, nom: "Cinque Terre", pays: IT, type: [littoral, culturel], communes: [Monterosso al Mare, Vernazza, Riomaggiore], contexte: ITC34, sous_estimation: [excursionnistes, croisieres]}
+- {id: la-spezia, nom: "Riviera de La Spezia", pays: IT, type: [littoral], nuts: [ITC34], sous_estimation: [excursionnistes, croisieres]}
+- {id: genes-portofino, nom: "Gênes et Portofino", pays: IT, type: [littoral, ville], nuts: [ITC33], sous_estimation: [croisieres]}
+- {id: riviera-ponente, nom: "Riviera ligure du Ponant (Savone, Imperia)", pays: IT, type: [littoral], nuts: [ITC31, ITC32]}
+- {id: cote-amalfitaine, nom: "Côte amalfitaine", pays: IT, type: [littoral, culturel], communes: [Amalfi, Positano, Ravello, Praiano, Atrani, Maiori, Minori, Conca dei Marini, Furore, Cetara, Scala, Tramonti, Vietri sul Mare], contexte: ITF35, sous_estimation: [excursionnistes, croisieres]}
+- {id: salerne-cilento, nom: "Salerne et Cilento", pays: IT, type: [littoral, nature], nuts: [ITF35]}
+- {id: naples-capri, nom: "Naples, Capri et Sorrente", pays: IT, type: [ville, littoral, culturel], nuts: [ITF33], sous_estimation: [croisieres, excursionnistes]}
+- {id: venise, nom: "Venise et sa lagune", pays: IT, type: [ville, culturel, littoral], nuts: [ITH35], sous_estimation: [excursionnistes, croisieres]}
+- {id: florence, nom: "Florence", pays: IT, type: [ville, culturel], nuts: [ITI14], sous_estimation: [excursionnistes]}
+- {id: sienne-chianti, nom: "Sienne et Chianti", pays: IT, type: [culturel, nature], nuts: [ITI19]}
+- {id: elbe-livourne, nom: "Livourne et île d'Elbe", pays: IT, type: [ile, littoral], nuts: [ITI16]}
+- {id: rome, nom: "Rome", pays: IT, type: [ville, culturel], nuts: [ITI43], sous_estimation: [excursionnistes]}
+- {id: ombrie, nom: "Ombrie", pays: IT, type: [culturel, nature], nuts: [ITI2]}
+- {id: pouilles, nom: "Pouilles", pays: IT, type: [littoral, culturel], nuts: [ITF4]}
+- {id: salento, nom: "Salento (Lecce)", pays: IT, type: [littoral], nuts: [ITF45]}
+- {id: matera, nom: "Matera", pays: IT, type: [culturel], nuts: [ITF52]}
+- {id: tropea, nom: "Côte des Dieux (Vibo Valentia, Tropea)", pays: IT, type: [littoral], nuts: [ITF64]}
+- {id: sicile, nom: "Sicile", pays: IT, type: [ile, littoral, culturel], nuts: [ITG1]}
+- {id: sardaigne, nom: "Sardaigne", pays: IT, type: [ile, littoral], nuts: [ITG2]}
+- {id: sardaigne-nord, nom: "Nord de la Sardaigne (Costa Smeralda)", pays: IT, type: [ile, littoral], nuts: [ITG2D]}
+- {id: rimini, nom: "Riviera romagnole (Rimini)", pays: IT, type: [littoral], nuts: [ITH59]}
+- {id: cote-d-azur, nom: "Côte d'Azur (Alpes-Maritimes)", pays: FR, type: [littoral, ville], nuts: [FRL03], sous_estimation: [croisieres, residences-secondaires]}
+- {id: var, nom: "Var (Saint-Tropez, Porquerolles)", pays: FR, type: [littoral], nuts: [FRL05], sous_estimation: [residences-secondaires, excursionnistes]}
+- {id: marseille-calanques, nom: "Marseille et Calanques", pays: FR, type: [littoral, ville], nuts: [FRL04], sous_estimation: [croisieres, excursionnistes]}
+- {id: luberon, nom: "Vaucluse (Luberon, Ventoux)", pays: FR, type: [culturel, nature], nuts: [FRL06]}
+- {id: corse, nom: "Corse", pays: FR, type: [ile, montagne, littoral], nuts: [FRM0], sous_estimation: [camping-cars, residences-secondaires]}
+- {id: herault, nom: "Hérault", pays: FR, type: [littoral], nuts: [FRJ13]}
+- {id: ardeche, nom: "Ardèche", pays: FR, type: [nature], nuts: [FRK22], sous_estimation: [excursionnistes]}
+- {id: majorque, nom: "Majorque", pays: ES, type: [ile, littoral], nuts: [ES532], sous_estimation: [croisieres]}
+- {id: ibiza, nom: "Ibiza et Formentera", pays: ES, type: [ile, littoral], nuts: [ES531]}
+- {id: minorque, nom: "Minorque", pays: ES, type: [ile, littoral], nuts: [ES533]}
+- {id: baleares, nom: "Îles Baléares", pays: ES, type: [ile, littoral], nuts: [ES53]}
+- {id: costa-brava, nom: "Costa Brava (Gérone)", pays: ES, type: [littoral], nuts: [ES512]}
+- {id: barcelone, nom: "Barcelone", pays: ES, type: [ville, culturel], nuts: [ES511], sous_estimation: [croisieres]}
+- {id: costa-blanca, nom: "Costa Blanca (Alicante)", pays: ES, type: [littoral], nuts: [ES521], sous_estimation: [residences-secondaires]}
+- {id: valence, nom: "Valence", pays: ES, type: [ville, littoral], nuts: [ES523]}
+- {id: costa-del-sol, nom: "Costa del Sol (Malaga)", pays: ES, type: [littoral], nuts: [ES617], sous_estimation: [residences-secondaires]}
+- {id: grenade, nom: "Grenade et Sierra Nevada", pays: ES, type: [culturel, montagne], nuts: [ES614]}
+- {id: seville, nom: "Séville", pays: ES, type: [ville, culturel], nuts: [ES618]}
+- {id: cadix, nom: "Cadix (Costa de la Luz)", pays: ES, type: [littoral], nuts: [ES612]}
+- {id: madrid, nom: "Madrid", pays: ES, type: [ville, culturel], nuts: [ES300]}
+- {id: dubrovnik, nom: "Dubrovnik et Neretva", pays: HR, type: [littoral, culturel], nuts: [HR037], sous_estimation: [croisieres, excursionnistes]}
+- {id: split-dalmatie, nom: "Split et Dalmatie centrale", pays: HR, type: [littoral, ile], nuts: [HR035], sous_estimation: [croisieres]}
+- {id: istrie, nom: "Istrie", pays: HR, type: [littoral], nuts: [HR036]}
+- {id: kvarner, nom: "Kvarner (Rijeka, Krk)", pays: HR, type: [littoral, ile], nuts: [HR031]}
+- {id: zadar, nom: "Zadar", pays: HR, type: [littoral, ile], nuts: [HR033]}
+- {id: sibenik, nom: "Šibenik et Krka", pays: HR, type: [littoral, nature], nuts: [HR034]}
+- {id: plitvice-lika, nom: "Lika (Plitvice)", pays: HR, type: [nature, montagne], nuts: [HR032], sous_estimation: [excursionnistes]}
+- {id: cote-slovene, nom: "Côte slovène et Karst", pays: SI, type: [littoral], nuts: [SI044]}
+- {id: cyclades, nom: "Cyclades (Santorin, Mykonos, Naxos)", pays: EL, type: [ile, littoral, culturel], nuts: [EL422], sous_estimation: [croisieres]}
+- {id: dodecanese, nom: "Dodécanèse (Rhodes, Kos)", pays: EL, type: [ile, littoral], nuts: [EL421], sous_estimation: [croisieres]}
+- {id: crete, nom: "Crète", pays: EL, type: [ile, littoral, montagne], nuts: [EL43]}
+- {id: la-canee, nom: "La Canée (Crète ouest)", pays: EL, type: [ile, littoral, montagne], nuts: [EL434]}
+- {id: corfou, nom: "Corfou", pays: EL, type: [ile, littoral], nuts: [EL622], sous_estimation: [croisieres]}
+- {id: zante, nom: "Zante", pays: EL, type: [ile, littoral], nuts: [EL621]}
+- {id: cephalonie, nom: "Céphalonie et Ithaque", pays: EL, type: [ile, littoral], nuts: [EL623]}
+- {id: lefkada, nom: "Lefkada", pays: EL, type: [ile, littoral], nuts: [EL624]}
+- {id: chalcidique, nom: "Chalcidique", pays: EL, type: [littoral], nuts: [EL527]}
+- {id: athenes, nom: "Athènes (centre)", pays: EL, type: [ville, culturel], nuts: [EL303], sous_estimation: [croisieres]}
+- {id: meteores, nom: "Météores (Trikala, Karditsa)", pays: EL, type: [culturel, montagne], nuts: [EL611], sous_estimation: [excursionnistes]}
+- {id: peloponnese-sud, nom: "Péloponnèse sud (Laconie, Messénie)", pays: EL, type: [littoral, culturel], nuts: [EL653]}
+- {id: pelion, nom: "Pélion et Sporades (Magnésie)", pays: EL, type: [montagne, ile, littoral], nuts: [EL613]}
+- {id: zagori, nom: "Zagori et Épire (Ioannina)", pays: EL, type: [montagne, nature], nuts: [EL543]}
+- {id: thassos, nom: "Thassos et Kavala", pays: EL, type: [ile, littoral], nuts: [EL515]}
+- {id: malte, nom: "Malte", pays: MT, type: [ile, littoral, culturel], nuts: [MT001], sous_estimation: [croisieres]}
+- {id: gozo, nom: "Gozo et Comino", pays: MT, type: [ile, littoral], nuts: [MT002]}
+- {id: chypre, nom: "Chypre", pays: CY, type: [ile, littoral], nuts: [CY000]}
+- {id: varna, nom: "Varna (mer Noire)", pays: BG, type: [littoral], nuts: [BG331]}
+- {id: bourgas, nom: "Bourgas (Sunny Beach)", pays: BG, type: [littoral], nuts: [BG341]}
+- {id: delta-danube, nom: "Delta du Danube (Tulcea)", pays: RO, type: [nature], nuts: [RO225]}
 
 # ───────────────────────── ATLANTIQUE, MANCHE, MER DU NORD, BALTIQUE ─────────────────────────
-- {id: acores, nom: Açores, pays: PT, type: [ile, nature, montagne], nuts: [PT200]}
-- {id: madere, nom: Madère, pays: PT, type: [ile, montagne, nature], nuts: [PT300], sous_estimation: [croisieres]}
-- {id: algarve, nom: Algarve, pays: PT, type: [littoral], nuts: [PT150], sous_estimation: [residences-secondaires]}
-- {id: lisbonne, nom: Lisbonne, pays: PT, type: [ville, culturel], nuts: [PT1A0], sous_estimation: [croisieres]}
-- {id: porto, nom: Porto, pays: PT, type: [ville, culturel], nuts: [PT11A]}
-- {id: douro, nom: Vallée du Douro, pays: PT, type: [culturel, nature], nuts: [PT11D]}
-- {id: alentejo-littoral, nom: Alentejo littoral, pays: PT, type: [littoral, nature], nuts: [PT1C1]}
-- {id: tenerife, nom: Tenerife, pays: ES, type: [ile, montagne, littoral], nuts: [ES709]}
-- {id: gran-canaria, nom: Grande Canarie, pays: ES, type: [ile, littoral], nuts: [ES705]}
-- {id: lanzarote, nom: Lanzarote, pays: ES, type: [ile, littoral, nature], nuts: [ES708]}
-- {id: fuerteventura, nom: Fuerteventura, pays: ES, type: [ile, littoral], nuts: [ES704]}
-- {id: la-palma, nom: La Palma, pays: ES, type: [ile, montagne, nature], nuts: [ES707]}
-- {id: la-gomera, nom: La Gomera, pays: ES, type: [ile, montagne, nature], nuts: [ES706]}
-- {id: galice-rias, nom: Rías Baixas (Pontevedra), pays: ES, type: [littoral], nuts: [ES114]}
-- {id: costa-da-morte, nom: La Corogne (Costa da Morte), pays: ES, type: [littoral], nuts: [ES111]}
-- {id: pays-basque-espagnol, nom: Guipuscoa (Saint-Sébastien), pays: ES, type: [littoral, ville], nuts: [ES212]}
-- {id: bretagne, nom: Bretagne, pays: FR, type: [littoral], nuts: [FRH0]}
-- {id: finistere, nom: Finistère, pays: FR, type: [littoral], nuts: [FRH02], sous_estimation: [residences-secondaires]}
-- {id: morbihan, nom: Morbihan, pays: FR, type: [littoral], nuts: [FRH04], sous_estimation: [residences-secondaires]}
-- {id: mont-saint-michel, nom: Mont-Saint-Michel, pays: FR, type: [culturel, littoral], communes: [Le Mont-Saint-Michel], contexte: FRD12, sous_estimation: [excursionnistes]}
-- {id: manche, nom: Manche (Cotentin, baie du Mont), pays: FR, type: [littoral], nuts: [FRD12], sous_estimation: [excursionnistes]}
-- {id: calvados, nom: Calvados (côte Fleurie, plages du Débarquement), pays: FR, type: [littoral, culturel], nuts: [FRD11]}
-- {id: vendee, nom: Vendée, pays: FR, type: [littoral], nuts: [FRG05], sous_estimation: [residences-secondaires]}
-- {id: charente-maritime, nom: Charente-Maritime (Ré, Oléron), pays: FR, type: [littoral, ile], nuts: [FRI32], sous_estimation: [residences-secondaires]}
-- {id: gironde, nom: Gironde (Bordeaux, Arcachon), pays: FR, type: [littoral, ville], nuts: [FRI12]}
-- {id: landes, nom: Landes, pays: FR, type: [littoral, nature], nuts: [FRI13]}
-- {id: dordogne, nom: Dordogne (Périgord), pays: FR, type: [culturel, nature], nuts: [FRI11]}
-- {id: paris, nom: Paris, pays: FR, type: [ville, culturel], nuts: [FR101]}
-- {id: alsace-sud, nom: Haut-Rhin (route des vins), pays: FR, type: [culturel], nuts: [FRF12]}
-- {id: reunion, nom: La Réunion, pays: FR, type: [ile, montagne, nature], nuts: [FRY40]}
-- {id: martinique, nom: Martinique, pays: FR, type: [ile, littoral], nuts: [FRY20]}
-- {id: guadeloupe, nom: Guadeloupe, pays: FR, type: [ile, littoral], nuts: [FRY10]}
-- {id: irlande-ouest, nom: Ouest de l'Irlande (Connemara), pays: IE, type: [littoral, nature], nuts: [IE042]}
-- {id: irlande-sud-ouest, nom: Sud-Ouest de l'Irlande (Kerry), pays: IE, type: [littoral, nature, montagne], nuts: [IE053]}
-- {id: sylt-frise, nom: Frise du Nord (Sylt), pays: DE, type: [ile, littoral], nuts: [DEF07]}
-- {id: rugen, nom: Rügen et Poméranie occidentale, pays: DE, type: [ile, littoral], nuts: [DE80L]}
-- {id: ostholstein, nom: Holstein oriental (Baltique), pays: DE, type: [littoral], nuts: [DEF08]}
-- {id: lac-de-constance, nom: Lac de Constance (rive allemande), pays: DE, type: [nature, littoral], nuts: [DE147]}
-- {id: moselle-allemande, nom: Moselle (Cochem-Zell), pays: DE, type: [culturel, nature], nuts: [DEB1C]}
-- {id: trojmiasto, nom: Gdańsk (Tricité), pays: PL, type: [ville, littoral], nuts: [PL633]}
+- {id: acores, nom: "Açores", pays: PT, type: [ile, nature, montagne], nuts: [PT200]}
+- {id: madere, nom: "Madère", pays: PT, type: [ile, montagne, nature], nuts: [PT300], sous_estimation: [croisieres]}
+- {id: algarve, nom: "Algarve", pays: PT, type: [littoral], nuts: [PT150], sous_estimation: [residences-secondaires]}
+- {id: lisbonne, nom: "Lisbonne", pays: PT, type: [ville, culturel], nuts: [PT1A0], sous_estimation: [croisieres]}
+- {id: porto, nom: "Porto", pays: PT, type: [ville, culturel], nuts: [PT11A]}
+- {id: douro, nom: "Vallée du Douro", pays: PT, type: [culturel, nature], nuts: [PT11D]}
+- {id: alentejo-littoral, nom: "Alentejo littoral", pays: PT, type: [littoral, nature], nuts: [PT1C1]}
+- {id: tenerife, nom: "Tenerife", pays: ES, type: [ile, montagne, littoral], nuts: [ES709]}
+- {id: gran-canaria, nom: "Grande Canarie", pays: ES, type: [ile, littoral], nuts: [ES705]}
+- {id: lanzarote, nom: "Lanzarote", pays: ES, type: [ile, littoral, nature], nuts: [ES708]}
+- {id: fuerteventura, nom: "Fuerteventura", pays: ES, type: [ile, littoral], nuts: [ES704]}
+- {id: la-palma, nom: "La Palma", pays: ES, type: [ile, montagne, nature], nuts: [ES707]}
+- {id: la-gomera, nom: "La Gomera", pays: ES, type: [ile, montagne, nature], nuts: [ES706]}
+- {id: galice-rias, nom: "Rías Baixas (Pontevedra)", pays: ES, type: [littoral], nuts: [ES114]}
+- {id: costa-da-morte, nom: "La Corogne (Costa da Morte)", pays: ES, type: [littoral], nuts: [ES111]}
+- {id: pays-basque-espagnol, nom: "Guipuscoa (Saint-Sébastien)", pays: ES, type: [littoral, ville], nuts: [ES212]}
+- {id: bretagne, nom: "Bretagne", pays: FR, type: [littoral], nuts: [FRH0]}
+- {id: finistere, nom: "Finistère", pays: FR, type: [littoral], nuts: [FRH02], sous_estimation: [residences-secondaires]}
+- {id: morbihan, nom: "Morbihan", pays: FR, type: [littoral], nuts: [FRH04], sous_estimation: [residences-secondaires]}
+- {id: mont-saint-michel, nom: "Mont-Saint-Michel", pays: FR, type: [culturel, littoral], communes: [Le Mont-Saint-Michel], contexte: FRD12, sous_estimation: [excursionnistes]}
+- {id: manche, nom: "Manche (Cotentin, baie du Mont)", pays: FR, type: [littoral], nuts: [FRD12], sous_estimation: [excursionnistes]}
+- {id: calvados, nom: "Calvados (côte Fleurie, plages du Débarquement)", pays: FR, type: [littoral, culturel], nuts: [FRD11]}
+- {id: vendee, nom: "Vendée", pays: FR, type: [littoral], nuts: [FRG05], sous_estimation: [residences-secondaires]}
+- {id: charente-maritime, nom: "Charente-Maritime (Ré, Oléron)", pays: FR, type: [littoral, ile], nuts: [FRI32], sous_estimation: [residences-secondaires]}
+- {id: gironde, nom: "Gironde (Bordeaux, Arcachon)", pays: FR, type: [littoral, ville], nuts: [FRI12]}
+- {id: landes, nom: "Landes", pays: FR, type: [littoral, nature], nuts: [FRI13]}
+- {id: dordogne, nom: "Dordogne (Périgord)", pays: FR, type: [culturel, nature], nuts: [FRI11]}
+- {id: paris, nom: "Paris", pays: FR, type: [ville, culturel], nuts: [FR101]}
+- {id: alsace-sud, nom: "Haut-Rhin (route des vins)", pays: FR, type: [culturel], nuts: [FRF12]}
+- {id: reunion, nom: "La Réunion", pays: FR, type: [ile, montagne, nature], nuts: [FRY40]}
+- {id: martinique, nom: "Martinique", pays: FR, type: [ile, littoral], nuts: [FRY20]}
+- {id: guadeloupe, nom: "Guadeloupe", pays: FR, type: [ile, littoral], nuts: [FRY10]}
+- {id: irlande-ouest, nom: "Ouest de l'Irlande (Connemara)", pays: IE, type: [littoral, nature], nuts: [IE042]}
+- {id: irlande-sud-ouest, nom: "Sud-Ouest de l'Irlande (Kerry)", pays: IE, type: [littoral, nature, montagne], nuts: [IE053]}
+- {id: sylt-frise, nom: "Frise du Nord (Sylt)", pays: DE, type: [ile, littoral], nuts: [DEF07]}
+- {id: rugen, nom: "Rügen et Poméranie occidentale", pays: DE, type: [ile, littoral], nuts: [DE80L]}
+- {id: ostholstein, nom: "Holstein oriental (Baltique)", pays: DE, type: [littoral], nuts: [DEF08]}
+- {id: lac-de-constance, nom: "Lac de Constance (rive allemande)", pays: DE, type: [nature, littoral], nuts: [DE147]}
+- {id: moselle-allemande, nom: "Moselle (Cochem-Zell)", pays: DE, type: [culturel, nature], nuts: [DEB1C]}
+- {id: trojmiasto, nom: "Gdańsk (Tricité)", pays: PL, type: [ville, littoral], nuts: [PL633]}
 
 # ───────────────────────── VILLES ─────────────────────────
-- {id: berlin, nom: Berlin, pays: DE, type: [ville, culturel], nuts: [DE300]}
-- {id: munich, nom: Munich, pays: DE, type: [ville, culturel], nuts: [DE212]}
-- {id: prague, nom: Prague, pays: CZ, type: [ville, culturel], nuts: [CZ010]}
-- {id: cracovie, nom: Cracovie, pays: PL, type: [ville, culturel], nuts: [PL213]}
-- {id: bucarest, nom: Bucarest, pays: RO, type: [ville], nuts: [RO321]}
+- {id: berlin, nom: "Berlin", pays: DE, type: [ville, culturel], nuts: [DE300]}
+- {id: munich, nom: "Munich", pays: DE, type: [ville, culturel], nuts: [DE212]}
+- {id: prague, nom: "Prague", pays: CZ, type: [ville, culturel], nuts: [CZ010]}
+- {id: cracovie, nom: "Cracovie", pays: PL, type: [ville, culturel], nuts: [PL213]}
+- {id: bucarest, nom: "Bucarest", pays: RO, type: [ville], nuts: [RO321]}
 
 # ───────────────────────── PHASE 2b : ZONES PAR COMMUNES (ISTAT, Hagstofa, Statistics Finland, OFS) ─────────────────────────
 # Laponie finlandaise (hôtels seulement : chalets et cottages non comptés)
-- {id: levi, nom: Levi (Kittilä), pays: FI, type: [montagne, nature], communes: [Kittilä], contexte: FI1D7}
-- {id: saariselka, nom: Saariselkä et Inari, pays: FI, type: [montagne, nature], communes: [Inari], contexte: FI1D7}
-- {id: rovaniemi, nom: Rovaniemi, pays: FI, type: [ville, nature], communes: [Rovaniemi], contexte: FI1D7}
-- {id: pyha-luosto, nom: Pyhä-Luosto (Sodankylä), pays: FI, type: [montagne, nature], communes: [Sodankylä], contexte: FI1D7}
-- {id: ruka, nom: Ruka et Oulanka (Kuusamo), pays: FI, type: [montagne, nature], communes: [Kuusamo], contexte: FI1D9}
+- {id: levi, nom: "Levi (Kittilä)", pays: FI, type: [montagne, nature], communes: [Kittilä], contexte: FI1D7}
+- {id: saariselka, nom: "Saariselkä et Inari", pays: FI, type: [montagne, nature], communes: [Inari], contexte: FI1D7}
+- {id: rovaniemi, nom: "Rovaniemi", pays: FI, type: [ville, nature], communes: [Rovaniemi], contexte: FI1D7}
+- {id: pyha-luosto, nom: "Pyhä-Luosto (Sodankylä)", pays: FI, type: [montagne, nature], communes: [Sodankylä], contexte: FI1D7}
+- {id: ruka, nom: "Ruka et Oulanka (Kuusamo)", pays: FI, type: [montagne, nature], communes: [Kuusamo], contexte: FI1D9}
 # Islande (tous hébergements, Hagstofa)
-- {id: vik, nom: Vík et Reynisfjara (Mýrdalshreppur), pays: IS, type: [littoral, nature], communes: [Mýrdalshreppur], contexte: IS002, sous_estimation: [excursionnistes, camping-cars]}
-- {id: skaftafell, nom: Skaftárhreppur (Kirkjubæjarklaustur, Lakagígar), pays: IS, type: [nature, montagne], communes: [Skaftárhreppur], contexte: IS002, sous_estimation: [camping-cars]}
-- {id: jokulsarlon, nom: Hornafjörður (Jökulsárlón, Skaftafell est), pays: IS, type: [nature, montagne, littoral], communes: [Sveitarfélagið Hornafjörður], contexte: IS002, sous_estimation: [excursionnistes, camping-cars]}
-- {id: myvatn, nom: Mývatn et Þingeyjarsveit, pays: IS, type: [nature], communes: [Þingeyjarsveit], contexte: IS002, sous_estimation: [camping-cars]}
-- {id: snaefellsnes, nom: Péninsule de Snæfellsnes, pays: IS, type: [nature, littoral, montagne], communes: [Snæfellsbær, Grundarfjarðarbær, Sveitarfélagið Stykkishólmur, Eyja- og Miklaholtshreppur], contexte: IS002, sous_estimation: [camping-cars]}
-- {id: cote-sud-islande, nom: Côte sud (Seljalandsfoss, Skógafoss), pays: IS, type: [nature, littoral], communes: [Rangárþing eystra], contexte: IS002, sous_estimation: [excursionnistes, camping-cars]}
+- {id: vik, nom: "Vík et Reynisfjara (Mýrdalshreppur)", pays: IS, type: [littoral, nature], communes: [Mýrdalshreppur], contexte: IS002, sous_estimation: [excursionnistes, camping-cars]}
+- {id: skaftafell, nom: "Skaftárhreppur (Kirkjubæjarklaustur, Lakagígar)", pays: IS, type: [nature, montagne], communes: [Skaftárhreppur], contexte: IS002, sous_estimation: [camping-cars]}
+- {id: jokulsarlon, nom: "Hornafjörður (Jökulsárlón, Skaftafell est)", pays: IS, type: [nature, montagne, littoral], communes: [Sveitarfélagið Hornafjörður], contexte: IS002, sous_estimation: [excursionnistes, camping-cars]}
+- {id: myvatn, nom: "Mývatn et Þingeyjarsveit", pays: IS, type: [nature], communes: [Þingeyjarsveit], contexte: IS002, sous_estimation: [camping-cars]}
+- {id: snaefellsnes, nom: "Péninsule de Snæfellsnes", pays: IS, type: [nature, littoral, montagne], communes: [Snæfellsbær, Grundarfjarðarbær, Sveitarfélagið Stykkishólmur, Eyja- og Miklaholtshreppur], contexte: IS002, sous_estimation: [camping-cars]}
+- {id: cote-sud-islande, nom: "Côte sud (Seljalandsfoss, Skógafoss)", pays: IS, type: [nature, littoral], communes: [Rangárþing eystra], contexte: IS002, sous_estimation: [excursionnistes, camping-cars]}
 # Suisse (hôtels seulement : parahôtellerie non comptée)
-- {id: zermatt, nom: Zermatt, pays: CH, type: [montagne], communes: [Zermatt], contexte: CH012}
-- {id: saas, nom: Saas-Fee et Saas-Grund, pays: CH, type: [montagne], communes: [Saas-Fee, Saas-Grund], contexte: CH012}
-- {id: verbier, nom: Verbier (Val de Bagnes), pays: CH, type: [montagne], communes: [Val de Bagnes], contexte: CH012}
-- {id: crans-montana, nom: Crans-Montana, pays: CH, type: [montagne], communes: [Crans-Montana], contexte: CH012}
-- {id: jungfrau, nom: Grindelwald et Lauterbrunnen (Jungfrau), pays: CH, type: [montagne], communes: [Grindelwald, Lauterbrunnen], contexte: CH021, sous_estimation: [excursionnistes]}
-- {id: interlaken, nom: Interlaken, pays: CH, type: [montagne, ville], communes: [Interlaken, Matten bei Interlaken], contexte: CH021, sous_estimation: [excursionnistes]}
-- {id: gstaad, nom: Gstaad (Saanen), pays: CH, type: [montagne], communes: [Saanen], contexte: CH021, sous_estimation: [residences-secondaires]}
-- {id: engelberg, nom: Engelberg, pays: CH, type: [montagne], communes: [Engelberg], contexte: CH064}
-- {id: haute-engadine, nom: Haute-Engadine (St. Moritz, Pontresina), pays: CH, type: [montagne], communes: [St. Moritz, Pontresina], contexte: CH056, sous_estimation: [residences-secondaires]}
-- {id: davos, nom: Davos, pays: CH, type: [montagne], communes: [Davos], contexte: CH056}
-- {id: lucerne-ville, nom: Lucerne (ville), pays: CH, type: [ville, culturel], communes: [Luzern], contexte: CH061, sous_estimation: [excursionnistes]}
+- {id: zermatt, nom: "Zermatt", pays: CH, type: [montagne], communes: [Zermatt], contexte: CH012}
+- {id: saas, nom: "Saas-Fee et Saas-Grund", pays: CH, type: [montagne], communes: [Saas-Fee, Saas-Grund], contexte: CH012}
+- {id: verbier, nom: "Verbier (Val de Bagnes)", pays: CH, type: [montagne], communes: [Val de Bagnes], contexte: CH012}
+- {id: crans-montana, nom: "Crans-Montana", pays: CH, type: [montagne], communes: [Crans-Montana], contexte: CH012}
+- {id: jungfrau, nom: "Grindelwald et Lauterbrunnen (Jungfrau)", pays: CH, type: [montagne], communes: [Grindelwald, Lauterbrunnen], contexte: CH021, sous_estimation: [excursionnistes]}
+- {id: interlaken, nom: "Interlaken", pays: CH, type: [montagne, ville], communes: [Interlaken, Matten bei Interlaken], contexte: CH021, sous_estimation: [excursionnistes]}
+- {id: gstaad, nom: "Gstaad (Saanen)", pays: CH, type: [montagne], communes: [Saanen], contexte: CH021, sous_estimation: [residences-secondaires]}
+- {id: engelberg, nom: "Engelberg", pays: CH, type: [montagne], communes: [Engelberg], contexte: CH064}
+- {id: haute-engadine, nom: "Haute-Engadine (St. Moritz, Pontresina)", pays: CH, type: [montagne], communes: [St. Moritz, Pontresina], contexte: CH056, sous_estimation: [residences-secondaires]}
+- {id: davos, nom: "Davos", pays: CH, type: [montagne], communes: [Davos], contexte: CH056}
+- {id: lucerne-ville, nom: "Lucerne (ville)", pays: CH, type: [ville, culturel], communes: [Luzern], contexte: CH061, sous_estimation: [excursionnistes]}
 # Italie (ISTAT, communes, mensuel)
-- {id: capri, nom: Capri et Anacapri, pays: IT, type: [ile, littoral], communes: [Capri, Anacapri], contexte: ITF33, sous_estimation: [excursionnistes]}
-- {id: sorrente, nom: Péninsule de Sorrente, pays: IT, type: [littoral, culturel], communes: [Sorrento, "Sant'Agnello", Piano di Sorrento, Meta, Vico Equense, Massa Lubrense], contexte: ITF33, sous_estimation: [excursionnistes]}
-- {id: portofino, nom: Portofino et Tigullio, pays: IT, type: [littoral], communes: [Portofino, Santa Margherita Ligure, Rapallo, Camogli], contexte: ITC33, sous_estimation: [excursionnistes]}
-- {id: val-gardena, nom: Val Gardena, pays: IT, type: [montagne], communes: [Ortisei, Santa Cristina Valgardena, Selva di Val Gardena], contexte: ITH10, sous_estimation: [excursionnistes]}
-- {id: alta-badia, nom: Alta Badia, pays: IT, type: [montagne], communes: [Badia, Corvara in Badia, La Valle, San Martino in Badia], contexte: ITH10}
-- {id: braies, nom: Lac de Braies, pays: IT, type: [montagne, nature], communes: [Braies], contexte: ITH10, sous_estimation: [excursionnistes]}
-- {id: tre-cime, nom: Haut-Pustertal (Tre Cime, Dobbiaco, Sesto), pays: IT, type: [montagne], communes: [Dobbiaco, Sesto, San Candido], contexte: ITH10, sous_estimation: [excursionnistes]}
-- {id: val-di-fassa, nom: Val di Fassa, pays: IT, type: [montagne], communes: [Canazei, Campitello di Fassa, Mazzin, San Giovanni di Fassa-Sèn Jan, Soraga di Fassa, Moena], contexte: ITH20}
-- {id: campiglio, nom: Madonna di Campiglio (Pinzolo), pays: IT, type: [montagne], communes: [Pinzolo], contexte: ITH20}
-- {id: livigno, nom: Livigno et Bormio, pays: IT, type: [montagne], communes: [Livigno, Bormio, Valdidentro], contexte: ITC44}
-- {id: courmayeur, nom: Courmayeur, pays: IT, type: [montagne], communes: [Courmayeur], contexte: ITC20}
-- {id: cervinia, nom: Breuil-Cervinia (Valtournenche), pays: IT, type: [montagne], communes: [Valtournenche], contexte: ITC20}
-- {id: garde-nord, nom: Lac de Garde nord (Riva, Arco, Torbole), pays: IT, type: [nature, littoral, montagne], communes: [Riva del Garda, Arco, Nago-Torbole], contexte: ITH20}
-- {id: garde-est, nom: Lac de Garde est (Malcesine à Lazise), pays: IT, type: [littoral, nature], communes: [Malcesine, Brenzone sul Garda, Torri del Benaco, Garda, Bardolino, Lazise], contexte: ITH31}
-- {id: sirmione, nom: Sirmione, pays: IT, type: [littoral, culturel], communes: [Sirmione], contexte: ITC47, sous_estimation: [excursionnistes]}
-- {id: bellagio, nom: Lac de Côme centre (Bellagio, Tremezzina, Menaggio), pays: IT, type: [nature, culturel], communes: [Bellagio, Tremezzina, Menaggio], contexte: ITC42, sous_estimation: [excursionnistes]}
-- {id: venise-commune, nom: Venise (commune), pays: IT, type: [ville, culturel], communes: [Venezia], contexte: ITH35, sous_estimation: [excursionnistes, croisieres]}
-- {id: florence-commune, nom: Florence (commune), pays: IT, type: [ville, culturel], communes: [Firenze], contexte: ITI14, sous_estimation: [excursionnistes]}
-- {id: san-gimignano, nom: San Gimignano, pays: IT, type: [culturel], communes: [San Gimignano], contexte: ITI19, sous_estimation: [excursionnistes]}
-- {id: taormina, nom: Taormina, pays: IT, type: [littoral, culturel], communes: [Taormina], contexte: ITG13, sous_estimation: [excursionnistes, croisieres]}
+- {id: capri, nom: "Capri et Anacapri", pays: IT, type: [ile, littoral], communes: [Capri, Anacapri], contexte: ITF33, sous_estimation: [excursionnistes]}
+- {id: sorrente, nom: "Péninsule de Sorrente", pays: IT, type: [littoral, culturel], communes: [Sorrento, "Sant'Agnello", Piano di Sorrento, Meta, Vico Equense, Massa Lubrense], contexte: ITF33, sous_estimation: [excursionnistes]}
+- {id: portofino, nom: "Portofino et Tigullio", pays: IT, type: [littoral], communes: [Portofino, Santa Margherita Ligure, Rapallo, Camogli], contexte: ITC33, sous_estimation: [excursionnistes]}
+- {id: val-gardena, nom: "Val Gardena", pays: IT, type: [montagne], communes: [Ortisei, Santa Cristina Valgardena, Selva di Val Gardena], contexte: ITH10, sous_estimation: [excursionnistes]}
+- {id: alta-badia, nom: "Alta Badia", pays: IT, type: [montagne], communes: [Badia, Corvara in Badia, La Valle, San Martino in Badia], contexte: ITH10}
+- {id: braies, nom: "Lac de Braies", pays: IT, type: [montagne, nature], communes: [Braies], contexte: ITH10, sous_estimation: [excursionnistes]}
+- {id: tre-cime, nom: "Haut-Pustertal (Tre Cime, Dobbiaco, Sesto)", pays: IT, type: [montagne], communes: [Dobbiaco, Sesto, San Candido], contexte: ITH10, sous_estimation: [excursionnistes]}
+- {id: val-di-fassa, nom: "Val di Fassa", pays: IT, type: [montagne], communes: [Canazei, Campitello di Fassa, Mazzin, San Giovanni di Fassa-Sèn Jan, Soraga di Fassa, Moena], contexte: ITH20}
+- {id: campiglio, nom: "Madonna di Campiglio (Pinzolo)", pays: IT, type: [montagne], communes: [Pinzolo], contexte: ITH20}
+- {id: livigno, nom: "Livigno et Bormio", pays: IT, type: [montagne], communes: [Livigno, Bormio, Valdidentro], contexte: ITC44}
+- {id: courmayeur, nom: "Courmayeur", pays: IT, type: [montagne], communes: [Courmayeur], contexte: ITC20}
+- {id: cervinia, nom: "Breuil-Cervinia (Valtournenche)", pays: IT, type: [montagne], communes: [Valtournenche], contexte: ITC20}
+- {id: garde-nord, nom: "Lac de Garde nord (Riva, Arco, Torbole)", pays: IT, type: [nature, littoral, montagne], communes: [Riva del Garda, Arco, Nago-Torbole], contexte: ITH20}
+- {id: garde-est, nom: "Lac de Garde est (Malcesine à Lazise)", pays: IT, type: [littoral, nature], communes: [Malcesine, Brenzone sul Garda, Torri del Benaco, Garda, Bardolino, Lazise], contexte: ITH31}
+- {id: sirmione, nom: "Sirmione", pays: IT, type: [littoral, culturel], communes: [Sirmione], contexte: ITC47, sous_estimation: [excursionnistes]}
+- {id: bellagio, nom: "Lac de Côme centre (Bellagio, Tremezzina, Menaggio)", pays: IT, type: [nature, culturel], communes: [Bellagio, Tremezzina, Menaggio], contexte: ITC42, sous_estimation: [excursionnistes]}
+- {id: venise-commune, nom: "Venise (commune)", pays: IT, type: [ville, culturel], communes: [Venezia], contexte: ITH35, sous_estimation: [excursionnistes, croisieres]}
+- {id: florence-commune, nom: "Florence (commune)", pays: IT, type: [ville, culturel], communes: [Firenze], contexte: ITI14, sous_estimation: [excursionnistes]}
+- {id: san-gimignano, nom: "San Gimignano", pays: IT, type: [culturel], communes: [San Gimignano], contexte: ITI19, sous_estimation: [excursionnistes]}
+- {id: taormina, nom: "Taormina", pays: IT, type: [littoral, culturel], communes: [Taormina], contexte: ITG13, sous_estimation: [excursionnistes, croisieres]}
+
+# ───────────────────────── FRANCE : COMMUNES (clé de capacité INSEE, niveau B, confiance faible) ─────────────────────────
+- {id: pyrenees-bearnaises, nom: "Pyrénées béarnaises (Aspe, Ossau, Barétous)", pays: FR, type: [montagne, nature], communes: [Laruns, Eaux-Bonnes, Louvie-Juzon, Bielle, Béost, Aste-Béon, Bilhères, Castet, Louvie-Soubiron, Arudy, Accous, Bedous, Borce, Cette-Eygun, Etsaut, Lescun, Urdos, Osse-en-Aspe, Lées-Athas, Aydius, Escot, Sarrance, Arette, Aramits, Lanne-en-Barétous, Issor], contexte: FRI15}
+- {id: vallee-ossau, nom: "Vallée d'Ossau (Laruns, Gourette)", pays: FR, type: [montagne, nature], communes: [Laruns, Eaux-Bonnes, Louvie-Juzon, Bielle, Béost, Aste-Béon, Bilhères, Castet, Louvie-Soubiron, Arudy], contexte: FRI15}
+- {id: vallee-aspe, nom: "Vallée d'Aspe", pays: FR, type: [montagne, nature], communes: [Accous, Bedous, Borce, Cette-Eygun, Etsaut, Lescun, Urdos, Osse-en-Aspe, Lées-Athas, Aydius, Escot, Sarrance], contexte: FRI15}
+- {id: gavarnie-luz, nom: "Gavarnie, Luz et Barèges (Pays Toy)", pays: FR, type: [montagne, nature], communes: [Gavarnie-Gèdre, Luz-Saint-Sauveur, Barèges, Esquièze-Sère, Viscos, Sazos, Grust, Saligos, Esterre, Betpouey, FR_65463], contexte: FRJ26, sous_estimation: [excursionnistes]}
+- {id: cauterets, nom: "Cauterets (Pont d'Espagne)", pays: FR, type: [montagne, nature], communes: [Cauterets], contexte: FRJ26, sous_estimation: [excursionnistes]}
+- {id: aure-louron, nom: "Vallées d'Aure et du Louron (Saint-Lary)", pays: FR, type: [montagne], communes: [Saint-Lary-Soulan, Vielle-Aure, Aragnouet, Vignec, Loudenvielle, FR_65195, Germ, Azet], contexte: FRJ26}
+- {id: la-mongie, nom: "La Mongie et Pic du Midi (Bagnères, Campan)", pays: FR, type: [montagne], communes: [Bagnères-de-Bigorre, Campan], contexte: FRJ26}
+- {id: lourdes, nom: "Lourdes", pays: FR, type: [ville, culturel], communes: [Lourdes], contexte: FRJ26}
+- {id: cote-basque, nom: "Côte basque (Biarritz à Hendaye)", pays: FR, type: [littoral, ville], communes: [Biarritz, Anglet, Bayonne, Bidart, Guéthary, Saint-Jean-de-Luz, Ciboure, Hendaye, Urrugne], contexte: FRI15, sous_estimation: [residences-secondaires]}
+- {id: pays-basque-interieur, nom: "Pays basque intérieur", pays: FR, type: [montagne, culturel], communes: [Saint-Jean-Pied-de-Port, Espelette, Sare, Ainhoa, Itxassou, Saint-Étienne-de-Baïgorry], contexte: FRI15}
+- {id: chamonix, nom: "Vallée de Chamonix", pays: FR, type: [montagne], communes: [Chamonix-Mont-Blanc, Les Houches, Vallorcine], contexte: FRK28, sous_estimation: [excursionnistes, residences-secondaires]}
+- {id: annecy-lac, nom: "Lac d'Annecy", pays: FR, type: [nature, littoral, ville], communes: [Annecy, Talloires-Montmin, Menthon-Saint-Bernard, Veyrier-du-Lac, Sevrier, Duingt, Doussard, Saint-Jorioz], contexte: FRK28}
+- {id: val-disere-tignes, nom: "Val d'Isère et Tignes", pays: FR, type: [montagne], communes: ["Val-d'Isère", Tignes], contexte: FRK27, sous_estimation: [residences-secondaires]}
+- {id: trois-vallees, nom: "Les Trois Vallées (Courchevel, Méribel, Val Thorens)", pays: FR, type: [montagne], communes: [Courchevel, Les Belleville, Les Allues], contexte: FRK27, sous_estimation: [residences-secondaires]}
+- {id: serre-chevalier, nom: "Serre Chevalier et Briançon", pays: FR, type: [montagne], communes: [Briançon, La Salle-les-Alpes, Saint-Chaffrey, Le Monêtier-les-Bains], contexte: FRL02}
+- {id: gorges-du-verdon, nom: "Gorges du Verdon", pays: FR, type: [nature, montagne], communes: [Moustiers-Sainte-Marie, Castellane, La Palud-sur-Verdon, Rougon, Aiguines], contexte: FRL01, sous_estimation: [excursionnistes]}
+- {id: etretat, nom: "Étretat", pays: FR, type: [littoral, nature], communes: [Étretat], contexte: FRD22, sous_estimation: [excursionnistes]}
+- {id: saint-malo, nom: "Saint-Malo et Dinard", pays: FR, type: [littoral, ville], communes: [Saint-Malo, Dinard], contexte: FRH03}
+- {id: belle-ile, nom: "Belle-Île-en-Mer", pays: FR, type: [ile, littoral], communes: [Le Palais, Bangor, Sauzon, Locmaria], contexte: FRH04, sous_estimation: [residences-secondaires]}
+- {id: ile-de-re, nom: "Île de Ré", pays: FR, type: [ile, littoral], communes: [Ars-en-Ré, Saint-Martin-de-Ré, La Flotte, Le Bois-Plage-en-Ré, Saint-Clément-des-Baleines, Les Portes-en-Ré, Loix, Sainte-Marie-de-Ré, La Couarde-sur-Mer, Rivedoux-Plage], contexte: FRI32, sous_estimation: [residences-secondaires, excursionnistes]}
+- {id: bonifacio, nom: "Bonifacio et Porto-Vecchio", pays: FR, type: [littoral, ile], communes: [Bonifacio, Porto-Vecchio], contexte: FRM01, sous_estimation: [croisieres]}
+- {id: luberon-villages, nom: "Villages du Luberon (Gordes, Roussillon…)", pays: FR, type: [culturel], communes: [Gordes, FR_84102, Lourmarin, Bonnieux, Ménerbes], contexte: FRL06, sous_estimation: [excursionnistes]}
+- {id: crozon, nom: "Presqu'île de Crozon", pays: FR, type: [littoral, nature], communes: [Crozon, Camaret-sur-Mer], contexte: FRH02, sous_estimation: [residences-secondaires]}
+
+# ───────────────────────── SUÈDE, AUTRICHE : COMMUNES PAR PROXY OSM (niveau D, confiance faible) ─────────────────────────
+- {id: bohuslan, nom: "Côte du Bohuslän (Strömstad à Tjörn)", pays: SE, type: [littoral, ile, nature], communes: [Strömstad, Tanum, Sotenäs, Lysekil, Orust, Tjörn, Munkedal, Stenungsund], contexte: SE232, sous_estimation: [residences-secondaires]}
+- {id: salzkammergut-dachstein, nom: "Hallstatt, Obertraun, Gosau, Bad Goisern", pays: AT, type: [montagne, culturel, nature], communes: [Hallstatt, Obertraun, Gosau, Bad Goisern am Hallstättersee], contexte: AT315, sous_estimation: [excursionnistes]}

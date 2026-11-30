@@ -114,3 +114,12 @@ svg text { font-family: inherit; }
 .alts li { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--line); }
 .alts li a { color: var(--accent); flex: 1; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+#compare { max-height: 52%; overflow: auto; }
+#compare input[type=search] { flex: 1; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; font: inherit; margin: 4px 0; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0; }
+table.cmp th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 11px; padding: 2px 6px; }
+table.cmp th:first-child { text-align: left; }
+table.cmp td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+table.cmp td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.cmp .muted { font-size: 11px; }

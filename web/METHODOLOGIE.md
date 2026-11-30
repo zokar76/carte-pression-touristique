@@ -13,11 +13,11 @@ La carte montre une **pression touristique relative** : combien de touristes son
 | Pays | 263 pays (géométries GISCO 2024) | 35 pays européens (Eurostat) ; les autres sont « n.d. » jusqu'à la phase 3 |
 | Régions | 269 régions NUTS 2 (version 2024) | 12 mois de données sur 2023-2025 (niveau A) |
 | NUTS 3 | 1 257 départements, provinces, comtés | Niveau A (416 unités, 2024-2025) ou B |
-| Zones touristiques | 282 destinations définies dans `config/zones.yaml` | 274 avec données : 35 zones norvégiennes (SSB), 48 zones par communes italiennes, islandaises, finlandaises et suisses (ISTAT, Hagstofa, Statistics Finland, OFS), 193 par unités NUTS ; 8 n.d. |
+| Zones touristiques | 307 destinations définies dans `config/zones.yaml` | 301 avec données : 35 zones norvégiennes (SSB), 48 par communes italiennes, islandaises, finlandaises et suisses (ISTAT, Hagstofa, Statistics Finland, OFS), 23 françaises (clé de capacité INSEE), 3 suédoises et autrichiennes (proxy OSM), 193 par unités NUTS ; 6 n.d. (Royaume-Uni, Féroé) |
 
 **Biais de taille** : une région NUTS 2 peut couvrir des dizaines de milliers de km². Un site saturé (un fjord, un col, un village) y est dilué. Les couches NUTS 3 et surtout « zones » réduisent ce biais ; une zone définie par des unités NUTS plus larges que la destination est signalée « périmètre approximatif ».
 
-**Zones** : chaque zone a un `type` (littoral, montagne, ville, nature, île, culturel) qui sert aux alternatives plus calmes, et peut porter une liste de flux non captés (`sous_estimation`). Les zones communales utilisent les nuitées mensuelles publiées par les instituts nationaux (Norvège, Italie, Islande ; Finlande et Suisse pour les **hôtels seulement**, signalés « sous-estimés »). Là où aucune source communale ouverte n'existe (Hallstatt, Mont-Saint-Michel), la zone reste n.d. et la fiche montre le NUTS 3 englobant comme **contexte**, sans lui attribuer sa valeur.
+**Zones** : chaque zone a un `type` (littoral, montagne, ville, nature, île, culturel) qui sert aux alternatives plus calmes, et peut porter une liste de flux non captés (`sous_estimation`). Les zones communales utilisent les nuitées mensuelles publiées par les instituts nationaux (Norvège, Italie, Islande ; Finlande et Suisse pour les **hôtels seulement**, signalés « sous-estimés »). En France, les nuitées départementales et régionales INSEE sont réparties selon la capacité d'hébergement des communes (niveau B, confiance faible) ; en Suède et en Autriche, selon un proxy OpenStreetMap calibré sur la Norvège (niveau D, confiance faible). La fiche affiche aussi le NUTS 3 englobant comme contexte quand une zone est n.d.
 
 ## Données
 
@@ -50,7 +50,7 @@ N[r,m] = N_officiel[r,m] + N_plateformes[r,m] × (1 − ρ)
 
 **4. Indice de pression IP (0-100)**
 
-Pour chaque couche et chaque période, on prend toutes les cellules (unité × mois) et on calcule le **rang percentile** (0 = plus faible, 100 = plus forte valeur) de log(I), log(D) et S. Les rangs sont calculés **sur l'ensemble du panel** (pas mois par mois), pour que juillet puisse être rouge et janvier bleu dans la même région.
+Pour chaque période, on prend toutes les cellules (unité × mois) et on calcule le **rang percentile** (0 = plus faible, 100 = plus forte valeur) de log(I), log(D) et S. Les rangs sont calculés **sur l'ensemble du panel** (pas mois par mois), pour que juillet puisse être rouge et janvier bleu dans la même région. Les régions NUTS 2, les NUTS 3 et les zones partagent **un même panel** (les pays ont le leur) : un indice de 80 signifie la même chose pour une zone, un département ou une région, et les couleurs sont comparables d'une couche à l'autre.
 
 IP = 0,45 × rang(log I) + 0,35 × rang(log D) + 0,20 × rang(S)
 
@@ -66,8 +66,9 @@ Les pondérations sont modifiables dans l'interface (renormalisées à 1).
 |---|---|---|
 | A | Donnée officielle mensuelle au bon niveau géographique | Pays, NUTS 2 ; NUTS 3 publiés (2024-2025) ; communes SSB sans secret statistique |
 | B | Total officiel d'un niveau supérieur réparti par une clé officielle | NUTS 3 (NUTS 2 mensuel × part annuelle `tour_occ_nin3`) ; communes SSB masquées (résidu du comté réparti à parts égales) ; plateformes NUTS 3 et communales |
-| C | Total annuel officiel × profil mensuel national | Implémenté (repli), non déclenché sur 2023-2025 |
-| D | Proxys calibrés | Phase 3 |
+| B (clé de capacité) | Nuitées mensuelles officielles d'un département ou d'une région × part de la commune dans la capacité d'hébergement (INSEE) | Communes françaises (confiance faible, cf. VALIDATION §17) |
+| C | Total annuel officiel × profil mensuel du niveau supérieur | Communes italiennes publiées en annuel seulement |
+| D | Proxys calibrés : hébergements OpenStreetMap par commune, poids calibrés sur la Norvège | Communes suédoises (Bohuslän) et autrichiennes (Hallstatt) |
 | n.d. | Rien de fiable | Pays hors Europe ; NL/PT NUTS 2024 en 2022 |
 
 Confiance **élevée** : niveau A, plateformes disponibles, période complète, aucun flux non capté signalé. **Moyenne** : niveau B, plateformes absentes, part plateformes (après dédoublonnage) > 30 % des nuitées, donnée plateformes peu fiable (`u`), période incomplète, zone « probablement sous-estimée » (excursionnistes, croisiéristes, camping-cars, résidences secondaires) ou périmètre NUTS plus large que la destination. **Faible** (hachures) : niveaux C ou D.

@@ -225,7 +225,12 @@ def _zone_from_communes(z, cm, ca, c3, n3_off, periods, overlap_cfg, lau_i):
             "N_off": g["nights"].mean(), "N_plat_raw": g["plat_raw"].mean(), "N_plat_adj": g["plat_adj"].mean(),
             "N": g["N"].mean(), "T": g["T"].mean(), "n_years": g["N"].count(), "partiel": g["partiel"].any(),
         }).reset_index()
-        d["niveau_source"] = np.where(d["N"].isna(), "n.d.", np.where(py["level_c"].any(), "C", "A"))
+        srcs = set(sub["source"])
+        methode = ("proxy OSM" if any("OSM" in x for x in srcs) else
+                   "clé de capacité" if any("capacité" in x for x in srcs) else "")
+        niv = {"proxy OSM": "D", "clé de capacité": "B"}.get(methode, "C" if py["level_c"].any() else "A")
+        d["niveau_source"] = np.where(d["N"].isna(), "n.d.", niv)
+        d["methode_communale"] = methode
         d["plat_flags"] = ""
         li = [g_ for g_ in codes if g_ in lau_i.index]
         d["pop"] = lau_i.loc[li, "pop"].sum(min_count=len(li)) if li else np.nan
@@ -386,6 +391,16 @@ def main() -> None:
 
     plat3 = c3[["geo", "year", "month", "plat_raw"]]
     cm = pd.read_parquet(P / "communes_monthly.parquet")
+    # Communes estimées par proxy OSM (niveau D) : nuitées mensuelles officielles du NUTS 3 × part OSM
+    if (P / "osm_shares.parquet").exists():
+        osm = pd.read_parquet(P / "osm_shares.parquet")
+        if len(osm):
+            o = osm.merge(c3[["geo", "year", "month", "nights"]].rename(columns={"geo": "nuts3", "nights": "n3"}), on="nuts3")
+            o["nights"] = o["n3"] * o["share"]
+            o = o.assign(cc=o["lau"].str[:2], nom=o["lau"], source="OSM (proxy calibré)", hotels_seulement=False)
+            cm = pd.concat([cm[~cm["lau"].isin(osm["lau"])],
+                            o[["lau", "cc", "nom", "nuts3", "year", "month", "nights", "source", "hotels_seulement"]]],
+                           ignore_index=True)
     ca = pd.read_parquet(P / "communes_annual.parquet")
     n3o = n3a[n3a["source"] == "officiel"].set_index(["geo", "year"])["nights"].to_dict()
     zc = _zones(zones, out, ssb, lau, plat3, periods, overlap_cfg, pop, surf, om, cm, ca, c3, n3o)

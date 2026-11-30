@@ -236,6 +236,94 @@ def iceland_population() -> pd.DataFrame:
                          "pop_is": d["value"].astype(float)})
 
 
+# ---------------------------------------------------------------- France : clé de capacité (INSEE)
+FR_DEP_REG = {
+    "84": "01 03 07 15 26 38 42 43 63 69 73 74", "27": "21 25 39 58 70 71 89 90", "53": "22 29 35 56",
+    "24": "18 28 36 37 41 45", "94": "2A 2B", "44": "08 10 51 52 54 55 57 67 68 88", "32": "02 59 60 62 80",
+    "11": "75 77 78 91 92 93 94 95", "28": "14 27 50 61 76", "75": "16 17 19 23 24 33 40 47 64 79 86 87",
+    "76": "09 11 12 30 31 32 34 46 48 65 66 81 82", "52": "44 49 53 72 85", "93": "04 05 06 13 83 84",
+    "01": "971", "02": "972", "03": "973", "04": "974",
+}
+DEP2REG = {d: r for r, ds in FR_DEP_REG.items() for d in ds.split()}
+
+
+def france_communes() -> pd.DataFrame:
+    """Nuitées mensuelles estimées par commune française (niveau B, clé de capacité).
+
+    nuitées(commune, m) = Σ_type nuitées(type, territoire, m) × capacité(commune, type) / capacité(territoire, type)
+    - hôtels (I551) : nuitées mensuelles du département (repli : région), clé = chambres ;
+    - campings (I553) : nuitées mensuelles de la région, clé = emplacements de passage ;
+    - autres hébergements collectifs (I552) : nuitées mensuelles de la région, clé = lits.
+    Hypothèse : taux d'occupation uniforme dans le territoire pour un type donné (validée sur l'Italie).
+    """
+    cap = pd.read_parquet(RAW / "insee" / "DS_TOUR_CAP.parquet")
+    cap = cap[(cap["UNIT_LOC_RANKING"] == "_T")]
+    key = {"I551": ("PLACE", "_T"), "I553": ("PLACE", "SHORT"), "I552": ("BEDPLACE", "_T")}
+    caps = []
+    for act, (meas, stay) in key.items():
+        c = cap[(cap["ACTIVITY"] == act) & (cap["TOUR_MEASURE"] == meas) & (cap["L_STAY"] == stay)]
+        c = c[c["GEO_OBJECT"].isin(["COM", "DEP", "REG"])][["GEO", "GEO_OBJECT", "OBS_VALUE"]].astype({"GEO": str, "GEO_OBJECT": str})
+        caps.append(c.assign(act=act))
+    cap = pd.concat(caps)
+    obs = json.loads((RAW / "insee" / "DS_TOUR_FREQ_mensuel.json").read_text(encoding="utf-8"))
+    fr = pd.DataFrame([{
+        "act": o["dimensions"]["ACTIVITY"], "geo_type": o["dimensions"]["GEO"].split("-")[1],
+        "geo": o["dimensions"]["GEO"].split("-", 2)[2], "tp": o["dimensions"]["TIME_PERIOD"],
+        "v": (o.get("measures", {}).get("OBS_VALUE_NIVEAU", {}) or {}).get("value"),
+        "mult": int(o.get("attributes", {}).get("UNIT_MULT", "0") or 0),
+    } for o in obs])
+    fr = fr[fr["act"].isin(key) & fr["geo_type"].isin(["DEP", "REG"]) & fr["v"].notna()]
+    fr["nights"] = fr["v"] * 10 ** fr["mult"]
+    fr["year"] = fr["tp"].str[:4].astype(int)
+    fr["month"] = fr["tp"].str[5:7].astype(int)
+    com = cap[cap["GEO_OBJECT"] == "COM"].rename(columns={"GEO": "com", "OBS_VALUE": "cap_c"})
+    com["dep"] = np.where(com["com"].str.startswith("97"), com["com"].str[:3], com["com"].str[:2])
+    com["reg"] = com["dep"].map(DEP2REG)
+    terr = cap[cap["GEO_OBJECT"].isin(["DEP", "REG"])].rename(columns={"GEO": "geo", "OBS_VALUE": "cap_t", "GEO_OBJECT": "geo_type"})
+    out = []
+    for act in key:
+        c = com[(com["act"] == act) & (com["cap_c"] > 0)]
+        f = fr[fr["act"] == act]
+        t = terr[terr["act"] == act]
+        # département si disponible pour ce mois, sinon région
+        dep = c.merge(f[f["geo_type"] == "DEP"], left_on="dep", right_on="geo").merge(
+            t[t["geo_type"] == "DEP"][["geo", "cap_t"]], on="geo")
+        reg = c.merge(f[f["geo_type"] == "REG"], left_on="reg", right_on="geo").merge(
+            t[t["geo_type"] == "REG"][["geo", "cap_t"]], on="geo")
+        dep["src"], reg["src"] = 0, 1
+        both = pd.concat([dep, reg]).sort_values("src").drop_duplicates(["com", "year", "month"])
+        both["nights"] = both["nights"] * both["cap_c"] / both["cap_t"]
+        out.append(both[["com", "year", "month", "nights"]])
+    est = pd.concat(out).groupby(["com", "year", "month"])["nights"].sum().reset_index()
+    est["lau"] = "FR_" + est["com"]
+    est["cc"], est["nom"], est["nuts3"] = "FR", est["com"], None
+    est["source"], est["hotels_seulement"] = "INSEE (clé de capacité)", False
+    return est[["lau", "cc", "nom", "nuts3", "year", "month", "nights", "source", "hotels_seulement"]]
+
+
+def istat_capacity() -> pd.DataFrame:
+    """Capacité ISTAT par commune (lits), 2024-2025 — sert à valider la clé de capacité sur l'Italie."""
+    import openpyxl
+    import zipfile
+    z = zipfile.ZipFile(RAW / "istat" / "DCSC_Capacity_municipal.zip")
+    ws = openpyxl.load_workbook(z.open(z.infolist()[0].filename), read_only=True).worksheets[0]
+    rows = [(r[0], "IT_" + str(r[7]), r[33], r[37], r[53], r[55]) for r in ws.iter_rows(min_row=7, values_only=True)
+            if r[0] in (2024, 2025) and r[7]]
+    d = pd.DataFrame(rows, columns=["year", "lau", "lits_hotels", "lits_campings", "lits_extra", "lits_total"])
+    for c in d.columns[2:]:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    return d
+
+
+
+def france_population() -> pd.DataFrame:
+    """Population municipale 2023 (INSEE) par commune → identifiants LAU « FR_xxxxx »."""
+    obs = json.loads((RAW / "insee" / "populations_reference_2023.json").read_text(encoding="utf-8"))["observations"]
+    rows = [(o["dimensions"]["GEO"].split("-", 2)[2], o["measures"]["OBS_VALUE_NIVEAU"]["value"])
+            for o in obs if "-COM-" in o["dimensions"]["GEO"]]
+    return pd.DataFrame({"lau": ["FR_" + c for c, _ in rows], "pop_is": [float(v) for _, v in rows]})
+
+
 def main() -> None:
     PROCESSED.mkdir(parents=True, exist_ok=True)
     monthly, annual = official()
@@ -252,8 +340,10 @@ def main() -> None:
         "lau": lau_attributes(),
     }
     cm, ca = communes()
+    cm = pd.concat([cm, france_communes()], ignore_index=True)
+    tables["istat_capacity"] = istat_capacity()
     tables["communes_monthly"], tables["communes_annual"] = cm, ca
-    isp = iceland_population()
+    isp = pd.concat([iceland_population(), france_population()])
     lau = tables["lau"].merge(isp, on="lau", how="left")
     lau["pop"] = lau["pop"].fillna(lau.pop("pop_is"))
     tables["lau"] = lau

@@ -146,3 +146,46 @@ Pondérations ±0,15 : 10 à 25 % des cellules changent de classe (NUTS 3 : 10,4
 - Niveaux (période de référence, zones) : A 742 cellules, B 2 510, C 36, n.d. 96.
 
 **Correctif (phase 2b)** : les zones composées de plusieurs unités NUTS (Dolomites, Picos de Europa, lacs finlandais, Obwald-Nidwald, Riviera du Ponant) n'avaient pas de population agrégée en phase 2, donc pas d'indice (gris sur la carte). Corrigé et couvert par le test `test_zones_with_nights_have_index`. Seul Svalbard reste sans intensité : Eurostat ne publie pas sa population.
+
+---
+
+# Validation — finesse locale (clé de capacité, proxy OSM, panel commun)
+
+## 17. Clé de capacité (méthode utilisée pour les communes françaises), testée sur l'Italie
+
+Estimation = nuitées mensuelles du NUTS 3 × lits de la commune / lits du NUTS 3, comparée aux nuitées communales ISTAT réelles (2024-2025).
+
+| Mesure | Résultat |
+|---|---|
+| Communes × mois comparés | 58 589 (2 443 communes) |
+| Erreur médiane, volume mensuel | 52 % |
+| Erreur médiane, volume annuel | 37 % |
+| Corrélation médiane du profil saisonnier | 0,89 |
+| Zones italiennes (erreur mensuelle médiane) | 15 % (Cortina, lac de Garde est) à 69 % (Venise) ; volume annuel souvent **sous-estimé** (−55 % Côte amalfitaine, −42 % Taormina) |
+
+Lecture : la clé de capacité place bien les saisons mais se trompe sur le volume, surtout là où le taux d'occupation est supérieur à la moyenne du territoire (sites très prisés). Les zones françaises estimées ainsi sont en **confiance faible**. En France, le profil des hôtels est départemental : dans les Pyrénées-Atlantiques, la côte basque domine et **lisse probablement l'hiver des vallées béarnaises** ; les stations où dominent les meublés (Saint-Lary, Gourette) sont sous-estimées en hiver.
+
+## 18. Proxy OpenStreetMap (niveau D), calibré sur la Norvège
+
+| Mesure | Résultat |
+|---|---|
+| Communes norvégiennes de calibration | 242 |
+| Poids retenus | hôtel 8 · chalet/refuge 4 · petit hébergement 1 · camping 1 |
+| Corrélation des parts communales | 0,77 |
+| Erreur médiane sur le volume annuel | 84 % (toutes communes) · **46 %** (quart supérieur, communes touristiques) |
+
+Calibration sur l'échantillon même (pas de validation croisée) : l'erreur réelle hors Norvège est probablement plus forte.
+
+## 19. Panel commun (régions, NUTS 3, zones)
+
+Tests de vraisemblance inchangés (tous ✅). Sensibilité aux pondérations sur le panel commun : régions 9-26 %, zones 11-31 % de cellules changeant de classe.
+
+## 20. Intensités > 500 touristes / 100 hab.
+
+Une seule, expliquée : Mont-Saint-Michel (23 habitants, hôtels intra-muros), intensité maximale 4 135.
+
+## 21. Couverture après finesse locale
+
+- **307 zones**, **301 avec données** ; n.d. : Skye, Highlands du Nord, Cairngorms, Hébrides, Orcades-Shetland (Royaume-Uni), Féroé.
+- Niveaux (période de référence, zones) : A 742 cellules, B 2 798 (dont 23 zones françaises par clé de capacité), C 36, D 36 (Bohuslän, Hallstatt, Salzkammergut-Dachstein), n.d. 72.
+- Exemples (juillet, panel commun) : Lofoten 86, Senja 70, Bohuslän 89 (D), Valais 86, Hautes-Pyrénées 88, Pyrénées béarnaises 84, Hallstatt 90 (D).

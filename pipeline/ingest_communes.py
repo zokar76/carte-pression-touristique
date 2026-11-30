@@ -88,6 +88,39 @@ def main(force: bool = False) -> None:
         {"code": "Indikator", "selection": {"filter": "item", "values": [c["indicateur_nuitees"]]}},
     ], "response": {"format": "json-stat2"}}, RAW / "ofs" / "hesta_communes.json", c["licence"], force)
     print("[communes] OFS HESTA ok")
+    # France : capacités communales et nuitées mensuelles (INSEE Melodi)
+    c = cfg["insee_cap"]
+    download(c["url"], RAW / "insee" / "DS_TOUR_CAP.parquet", c["licence"], force)
+    c = cfg["insee_freq"]
+    dest = RAW / "insee" / "DS_TOUR_FREQ_mensuel.json"
+    if force or not dest.exists():
+        obs = []
+        for y in YEARS:
+            for m in range(1, 13):
+                url = (f"{c['url']}?FREQ=M&TOUR_MEASURE=NIGHT_SPENT&TOUR_RESID=_T&UNIT_LOC_RANKING=_T"
+                       f"&HOTEL_STA=_T&TIME_PERIOD={y}-{m:02d}")
+                for attempt in range(5):
+                    r = requests.get(url, timeout=120, headers={"User-Agent": USER_AGENT})
+                    if r.status_code == 429:
+                        time.sleep(10 * (attempt + 1))
+                        continue
+                    r.raise_for_status()
+                    break
+                obs += r.json()["observations"]
+                time.sleep(0.5)
+        raw = json.dumps(obs, ensure_ascii=False).encode("utf-8")
+        dest.write_bytes(raw)
+        dest.with_name(dest.name + ".meta.json").write_text(json.dumps({
+            "url": c["url"] + "?FREQ=M&TOUR_MEASURE=NIGHT_SPENT&TOUR_RESID=_T&UNIT_LOC_RANKING=_T&HOTEL_STA=_T&TIME_PERIOD=AAAA-MM",
+            "date_extraction": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "licence": c["licence"], "sha256": hashlib.sha256(raw).hexdigest(), "octets": len(raw)}, ensure_ascii=False, indent=2),
+            encoding="utf-8")
+    print("[communes] INSEE ok")
+    c = cfg["insee_pop"]
+    download(c["url"], RAW / "insee" / "populations_reference_2023.json", c["licence"], force)
+    c = cfg["istat_cap"]
+    download(c["url"], RAW / "istat" / "DCSC_Capacity_municipal.zip", c["licence"], force)
+    print("[communes] ISTAT capacités ok")
 
 
 if __name__ == "__main__":

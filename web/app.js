@@ -104,6 +104,20 @@ function computeBreaks(data, ind) {
   const q = p => all[Math.min(all.length - 1, Math.floor(p * all.length))];
   return [1, 2, 3, 4, 5, 6].map(k => q(k / 7));
 }
+const POOL = ["regions", "nuts3", "zones"];
+const breakCache = {};
+// Seuils communs aux couches régions, NUTS 3 et zones (mêmes rangs percentiles, cf. D-031).
+async function poolBreaks(ind) {
+  if (state.layer === "pays") return computeBreaks(curData(), ind);
+  const key = `${state.period}|${ind}|${ind === "IP" ? [state.w.I, state.w.D, state.w.S].join() : ""}`;
+  if (!breakCache[key]) {
+    const ds = await Promise.all(POOL.map(l => loadData(l, state.period)));
+    const units = {};
+    ds.forEach((d, i) => Object.entries(d.units).forEach(([g, u]) => { units[POOL[i] + ":" + g] = u; }));
+    breakCache[key] = computeBreaks({ units }, ind);
+  }
+  return breakCache[key];
+}
 function classOf(v, br) {
   if (v == null) return -1;
   let c = 0;
@@ -170,7 +184,8 @@ async function setLayer(layer) {
 
 async function refresh() {
   const data = await loadData(state.layer, state.period);
-  state.breaks = computeBreaks(data, state.indicator);
+  state.breaks = await poolBreaks(state.indicator);
+  state.ipBreaks = await poolBreaks("IP");
   for (const f of geoms[state.layer].features) {
     const u = data.units[f.properties.geo];
     const cls = classOf(valueFor(u), state.breaks);
@@ -245,7 +260,7 @@ function renderLegend() {
     <div class="ttl">${ind.label} — ${labelPeriod()} (${per})</div>
     <div class="bar">${COLORS.map((c, i) => `<span style="background:${c}" title="Classe ${i + 1}"></span>`).join("")}</div>
     <div class="ticks"><span></span>${state.breaks.map(v => `<span>${ind.fmt(v)}</span>`).join("")}</div>
-    <div class="ends"><span>calme</span><span>7 classes à effectifs égaux</span><span>saturé</span></div>
+    <div class="ends"><span>calme</span><span>${state.layer === "pays" ? "7 classes à effectifs égaux" : "classes communes régions · NUTS 3 · zones"}</span><span>saturé</span></div>
     <div class="extra"><span><i class="sw nd"></i>n.d.</span><span><i class="sw hatch"></i>confiance faible</span></div>`;
 }
 function labelPeriod() {
@@ -257,7 +272,7 @@ function labelPeriod() {
 function alternatives(geo) {
   const data = curData();
   const f = feat(geo), u = data.units[geo];
-  const br = computeBreaks(data, "IP");
+  const br = state.ipBreaks;
   const c = classOf(valueFor(u, "IP"), br);
   if (c < 2) return { list: [], reason: c < 0 ? "pas de valeur ce mois-ci" : "déjà parmi les plus calmes" };
   const types = f.properties.types || [];
@@ -271,10 +286,14 @@ function alternatives(geo) {
       d: distKm(here, center(x.g)), same: x.g.properties.pays === cc, near: near.has(x.g.properties.pays) }))
     .filter(x => !types.length || x.common > 0);
   const sorter = (a, b) => (b.same - a.same) || (b.common - a.common) || (a.d - b.d);
-  let list = cand.filter(x => x.near).sort(sorter).slice(0, 5);
+  // proximité réaliste : même pays ou voisin à moins de 1 500 km ; sinon élargissement jusqu'à 2 500 km
+  let list = cand.filter(x => x.near && x.d <= 1500).sort(sorter).slice(0, 5);
   let far = false;
-  if (!list.length) { list = cand.sort((a, b) => (b.common - a.common) || (a.d - b.d)).slice(0, 5); far = list.length > 0; }
-  return { list, far, cls: c };
+  if (!list.length) {
+    list = cand.filter(x => x.d <= 2500).sort((a, b) => a.d - b.d).slice(0, 5);
+    far = list.length > 0;
+  }
+  return { list, far, cls: c, reason: list.length ? null : "aucun lieu comparable nettement plus calme à moins de 2 500 km ce mois-ci" };
 }
 
 // ---------- fiche ----------
@@ -331,7 +350,7 @@ function renderFiche() {
   const ms = state.months || [state.month];
   const motifs = [...new Set(ms.map(m => data.motifs[at(u.motif, m - 1)]).filter(Boolean).join("; ").split("; ").filter(Boolean))];
   const niv = [...new Set(ms.map(m => at(u.niv, m - 1)))].join(", ");
-  const ipBr = computeBreaks(data, "IP");
+  const ipBr = state.ipBreaks;
   const sous = z?.sous_estimation?.length ? z.sous_estimation : null;
   const alt = alternatives(geo);
 
@@ -366,12 +385,9 @@ function renderFiche() {
       ${u.I.some(x => x != null && x > 500) ? "<li>Intensité > 500 touristes / 100 hab. : valeur à vérifier.</li>" : ""}
     </ul>
     <h3>Sources</h3>${srcList(sourcesFor(geo))}
-    <div style="margin-top:10px"><button class="btn" id="add-compare">${state.compare.includes(geo) ? "Déjà dans le comparateur" : "+ Ajouter au comparateur"}</button></div>`;
+    <div style="margin-top:10px"><button class="btn" id="add-compare">${inCompare(state.layer, geo) ? "Déjà dans le comparateur" : "+ Ajouter au comparateur"}</button></div>`;
   el.querySelector(".close").onclick = closeFiche;
-  $("#add-compare").onclick = () => {
-    if (!state.compare.includes(geo) && state.compare.length < 4) state.compare.push(geo);
-    renderCompare(); renderFiche();
-  };
+  $("#add-compare").onclick = () => { addCompare(state.layer, geo); renderFiche(); };
   el.querySelectorAll("[data-goto]").forEach(a => a.onclick = ev => { ev.preventDefault(); select(a.dataset.goto, true); });
   renderCalendar(geo);
 }
@@ -388,7 +404,7 @@ async function renderContext(code) {
   const [d, g] = await Promise.all([loadData(layer, state.period), loadGeom(layer)]);
   const u = d.units[code], f = g.features.find(x => x.properties.geo === code);
   if (!u || !$("#ctx")) return;
-  const ip = monthly(u, "IP"), br = computeBreaks(d, "IP");
+  const ip = monthly(u, "IP"), br = state.ipBreaks;
   const ms = state.months || [state.month];
   const val = ms.map(m => ip[m - 1]).filter(x => x != null);
   const v = val.length ? val.reduce((a, b) => a + b) / val.length : null;
@@ -400,7 +416,7 @@ function altHtml(alt) {
   return `${alt.far ? `<div class="small muted">Rien de comparable dans le même pays ou un pays voisin ; plus loin :</div>` : ""}
     <ul class="alts">${alt.list.map(x => `<li><a href="#" data-goto="${esc(x.g.properties.geo)}">${esc(x.g.properties.nom)}</a>
       <span class="small muted">${esc(x.g.properties.pays)} · ${fmtNum(Math.round(x.d / 10) * 10)} km</span>
-      <span class="dot" style="background:${COLORS[classOf(x.v, computeBreaks(curData(), "IP"))]}"></span> ${x.v.toFixed(0)}</li>`).join("")}</ul>`;
+      <span class="dot" style="background:${COLORS[classOf(x.v, state.ipBreaks)]}"></span> ${x.v.toFixed(0)}</li>`).join("")}</ul>`;
 }
 function srcList(list) {
   return `<ul class="srcs">${list.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.code)}</a> — ${esc(s.titre)} (extrait le ${esc(s.date_extraction)})</li>`).join("")}</ul>`;
@@ -454,24 +470,31 @@ function histogram(vals, br) {
   return s + "</svg>";
 }
 
-// ---------- comparateur ----------
-function renderCompare() {
+// ---------- comparateur (toutes couches) ----------
+const cmpKey = c => `${c.layer}:${c.geo}`;
+function inCompare(layer, geo) { return state.compare.some(c => c.layer === layer && c.geo === geo); }
+function addCompare(layer, geo) {
+  if (!inCompare(layer, geo) && state.compare.length < 4) state.compare.push({ layer, geo });
+  renderCompare();
+}
+async function renderCompare() {
   const el = $("#compare");
-  if (!state.compare.length) { el.classList.add("hidden"); return; }
-  const data = curData();
+  if (!state.compare.length && !state.compareOpen) { el.classList.add("hidden"); return; }
   el.classList.remove("hidden");
+  await Promise.all(state.compare.map(c => Promise.all([loadData(c.layer, state.period), loadGeom(c.layer)])));
   const W = 640, H = 150, pad = { l: 26, r: 130, t: 8, b: 18 };
   const x = i => pad.l + i * (W - pad.l - pad.r) / 11;
   const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / 100);
-  const name = g => feat(g)?.properties.nom || g;
+  const name = c => geoms[c.layer]?.features.find(f => f.properties.geo === c.geo)?.properties.nom || c.geo;
+  const unit = c => cache[`${c.layer}_${state.period}`]?.units[c.geo];
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Comparaison de l'indice sur 12 mois">`;
   for (const t of [0, 50, 100]) svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#e4e2dc"/><text x="${pad.l - 4}" y="${y(t) + 3}" font-size="9" fill="#85847e" text-anchor="end">${t}</text>`;
-  MOIS_C.forEach((m, i) => svg += `<text x="${x(i)}" y="${H - 4}" font-size="9.5" text-anchor="middle" fill="#85847e">${m}</text>`);
+  MOIS_C.forEach((m, i) => svg += `<text x="${x(i)}" y="${H - 4}" font-size="9.5" text-anchor="middle" fill="${(state.months || [state.month]).includes(i + 1) ? "#1f1f1d" : "#85847e"}">${m}</text>`);
   const labels = [];
-  state.compare.forEach((geo, k) => {
-    const u = data.units[geo];
+  state.compare.forEach((c, k) => {
+    const u = unit(c);
     if (!u) return;
-    const ip = monthly(u, "IP"), nom = name(geo);
+    const ip = monthly(u, "IP"), nom = name(c);
     const pts = ip.map((v, i) => v == null ? null : [x(i), y(v)]);
     const d = pts.map((p, i) => p ? `${i && pts[i - 1] ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}` : "").join("");
     svg += `<path d="${d}" fill="none" stroke="${SERIES[k]}" stroke-width="2"/>`;
@@ -481,11 +504,45 @@ function renderCompare() {
   labels.sort((a, b) => a.y - b.y).forEach((l, i, arr) => { if (i && l.y - arr[i - 1].y < 11) l.y = arr[i - 1].y + 11; });
   labels.forEach(l => svg += `<text x="${W - pad.r + 8}" y="${l.y + 3}" font-size="10.5" fill="#1f1f1d">${esc(l.nom.length > 22 ? l.nom.slice(0, 21) + "…" : l.nom)}</text>`);
   svg += "</svg>";
-  el.innerHTML = `<div class="head"><h3>Comparateur — indice de pression (${state.period === "ref" ? "réf." : state.period})</h3>
-    <button class="link-btn" id="cmp-clear">Vider</button></div>
-    <div class="row chips">${state.compare.map((g, k) => `<span class="chip on" style="background:#fff;color:#1f1f1d;border-color:${SERIES[k]}"><i class="sw" style="background:${SERIES[k]}"></i>${esc(name(g))}<button data-rm="${esc(g)}" aria-label="Retirer">×</button></span>`).join("")}</div>${svg}`;
+  const fmt = (k, v) => v == null ? "n.d." : IND[k].fmt(v);
+  const rows = state.compare.map((c, k) => {
+    const u = unit(c);
+    const v = kk => u ? valueFor(u, kk) : null;
+    const conf = u ? confFor(u) : "n.d.";
+    return `<tr><td><i class="sw" style="background:${SERIES[k]}"></i>${esc(name(c))}<div class="muted">${LAYERS[c.layer]}${u?.km2 ? " · " + fmtNum(u.km2) + " km²" : ""}</div></td>
+      <td class="num"><b>${fmt("IP", v("IP"))}</b></td><td class="num">${fmt("I", v("I"))}</td><td class="num">${fmt("D", v("D"))}</td>
+      <td class="num">${fmt("N", v("N"))}</td><td><span class="badge ${conf}">${conf}</span></td>
+      <td><button class="link-btn" data-rm="${esc(cmpKey(c))}" aria-label="Retirer">×</button></td></tr>`;
+  }).join("");
+  el.innerHTML = `<div class="head"><h3>Comparateur — ${labelPeriod()} (${state.period === "ref" ? "réf." : state.period})</h3>
+      <span><button class="link-btn" id="cmp-clear">Vider</button> <button class="link-btn" id="cmp-close">Fermer</button></span></div>
+    <div class="row"><input id="cmp-search" type="search" list="cmp-list" placeholder="Ajouter un lieu, toutes couches (ex. Senja, Valais, Béarn)…" ${state.compare.length >= 4 ? "disabled" : ""}><datalist id="cmp-list"></datalist></div>
+    ${state.compare.length ? `<table class="cmp"><thead><tr><th></th><th>Indice</th><th>Tour./100 hab.</th><th>Tour./km²</th><th>Nuitées/mois</th><th>Confiance</th><th></th></tr></thead><tbody>${rows}</tbody></table>${svg}
+    <div class="small muted">Indice et classes calculés sur un panel commun (régions, NUTS 3, zones) : les lieux sont comparables entre couches. Une grande unité dilue ses points chauds : comparez des échelles proches quand c'est possible.</div>` : `<div class="small muted">Ajoutez 2 à 4 lieux depuis une fiche ou avec la recherche ci-dessus.</div>`}`;
   $("#cmp-clear").onclick = () => { state.compare = []; renderCompare(); if (state.selected) renderFiche(); };
-  el.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { state.compare = state.compare.filter(g => g !== b.dataset.rm); renderCompare(); });
+  $("#cmp-close").onclick = () => { state.compare = []; state.compareOpen = false; renderCompare(); if (state.selected) renderFiche(); };
+  el.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { state.compare = state.compare.filter(c => cmpKey(c) !== b.dataset.rm); renderCompare(); });
+  fillCompareSearch();
+}
+let cmpIndex = null;
+async function fillCompareSearch() {
+  if (!cmpIndex) {
+    const gs = await Promise.all(POOL.map(loadGeom));
+    cmpIndex = [];
+    gs.forEach((g, i) => g.features.forEach(f => cmpIndex.push({ layer: POOL[i], geo: f.properties.geo, nom: f.properties.nom })));
+  }
+  const dl = $("#cmp-list");
+  if (dl) dl.innerHTML = cmpIndex.map(e => `<option value="${esc(e.nom)} — ${LAYERS[e.layer]} [${esc(e.layer)}:${esc(e.geo)}]"></option>`).join("");
+  const inp = $("#cmp-search");
+  if (inp) inp.onchange = e => {
+    const m = e.target.value.match(/\[([a-z0-9]+):([^\]]+)\]\s*$/);
+    let hit = m ? { layer: m[1], geo: m[2] } : null;
+    if (!hit) {
+      const q = e.target.value.trim().toLowerCase();
+      hit = cmpIndex.find(x => x.layer === "zones" && x.nom.toLowerCase().includes(q)) || cmpIndex.find(x => x.nom.toLowerCase().includes(q));
+    }
+    if (hit) addCompare(hit.layer, hit.geo);
+  };
 }
 
 // ---------- recherche ----------
@@ -526,7 +583,8 @@ function wireControls() {
     playTimer = setInterval(() => setMonth(state.month % 12 + 1), 900);
   };
   document.querySelectorAll("#seasons .chip").forEach(b => b.onclick = () => { setSeason(b.dataset.sel); refresh(); });
-  $("#layer").onchange = e => { closeFiche(); state.compare = []; setLayer(e.target.value); };
+  $("#layer").onchange = e => { closeFiche(); setLayer(e.target.value); };
+  $("#open-compare").onclick = () => { state.compareOpen = true; renderCompare(); };
   $("#indicator").onchange = e => { state.indicator = e.target.value; refresh(); };
   $("#period").onchange = async e => { state.period = e.target.value; await loadData(state.layer, state.period); refresh(); };
   $("#calm").onchange = e => { state.calm = +e.target.value; refresh(); };

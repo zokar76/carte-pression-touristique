@@ -46,6 +46,12 @@
 
 **Pas de source communale ouverte** : Suède (série SCB arrêtée en 2021), Autriche (STATcube sur inscription), France (INSEE), Danemark (landsdele seulement).
 
+## Finesse locale et comparaisons ✅ (local) (2026-11-30)
+- **Couches comparables** : régions, NUTS 3 et zones partagent le même panel de rangs et les mêmes seuils de couleur.
+- **Comparateur multi-couches** (2 à 4 lieux, toutes couches) avec indice, touristes/100 hab., touristes/km², nuitées, confiance et surface.
+- **France communale** (clé de capacité INSEE, niveau B, confiance faible) : 23 zones dont Pyrénées béarnaises, vallées d'Ossau et d'Aspe, Pays Toy, Cauterets, Aure-Louron, La Mongie, Lourdes, côte basque, Chamonix, Annecy, Trois Vallées, Verdon, Ré, Belle-Île. Mont-Saint-Michel sort de n.d.
+- **Proxy OSM (niveau D)** calibré sur la Norvège pour la Suède (Bohuslän) et l'Autriche (Hallstatt).
+
 ## Reste à faire
 1. Féroé (Hagstova GIST02010 + population) ; Royaume-Uni (VisitScotland) ; Statistik Austria si un accès STATcube est fourni.
 2. Calendriers officiels NO, SE, DK, FI, IS, UK, EL (CSV `config/vacances_complement.csv`).

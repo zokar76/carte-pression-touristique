@@ -245,7 +245,7 @@ def resolve_zones(n2: dict, n3: dict, n3_2021: dict, cntr: dict) -> tuple[list[d
                     if code != "2111":
                         r["lau"].append(f"NO_{code}")
                 else:
-                    gids = lau_names.get((z["pays"], name), [])
+                    gids = [name] if re.match(r"^[A-Z]{2}_", name) else lau_names.get((z["pays"], name), [])
                     if not gids:  # noms bilingues « Ortisei/St. Ulrich », « Inari - Anár »
                         gids = [g for (cc, n), ids_ in lau_names.items() if cc == z["pays"]
                                 and re.split(r"/| - ", n)[0].strip() == name for g in ids_]

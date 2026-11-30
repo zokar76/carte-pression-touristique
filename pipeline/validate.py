@@ -74,7 +74,13 @@ def main() -> dict:
     # 3. Valeurs négatives / intensités aberrantes
     res["negatives"] = int((df[["N", "T", "I", "D"]] < 0).sum().sum())
     hi = df[(df["I"] > 500)]
-    res["intensite_sup_500"] = hi[["layer", "period", "geo", "month", "I"]].round(1).values.tolist()
+    # Valeurs > 500 touristes / 100 hab. vérifiées manuellement et expliquées (§7 du cahier des charges)
+    expliquees = {
+        "mont-saint-michel": "commune de 23 habitants (INSEE 2023) avec hôtels intra-muros : ratio mécaniquement extrême",
+    }
+    res["intensite_sup_500"] = hi[~hi["geo"].isin(expliquees)][["layer", "period", "geo", "month", "I"]].round(1).values.tolist()
+    res["intensite_sup_500_expliquees"] = {g: {"motif": m, "I_max": round(float(hi[hi["geo"] == g]["I"].max()), 0)}
+                                          for g, m in expliquees.items() if (hi["geo"] == g).any()}
 
     # 4. Sensibilité aux pondérations (±0,15 sur chaque poids, renormalisé)
     ref = df[(df["period"] == "ref")]
@@ -161,6 +167,7 @@ def main() -> dict:
 
     res.update(phase2(cfg, om, oa, df))
     res.update(phase2b(om, df))
+    res.update(capacity_key_validation(om, json.loads((PROCESSED / "zones_resolved.json").read_text(encoding="utf-8"))))
     (PROCESSED / "validation.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k not in ("profils",)}, ensure_ascii=False, indent=1)[:6000])
     return res
@@ -311,6 +318,48 @@ def phase2b(om, df) -> dict:
     res["profils_zones_communales"] = {g: [None if np.isnan(x) else round(float(x)) for x in prof(g)]
                                        for g in ("cinque-terre", "val-gardena", "zermatt", "levi", "vik", "braies")}
     return res
+
+
+
+def capacity_key_validation(om, zones_df) -> dict:
+    """Validation de la clé de capacité (méthode française) sur l'Italie, où la vérité communale existe.
+
+    Estimation = nuitées mensuelles Eurostat du NUTS 3 (niveau A, 2024-2025) × lits de la commune / lits du NUTS 3.
+    """
+    cm = pd.read_parquet(PROCESSED / "communes_monthly.parquet")
+    cap = pd.read_parquet(PROCESSED / "istat_capacity.parquet")
+    it = cm[(cm["cc"] == "IT") & cm["year"].isin([2024, 2025]) & cm["nuts3"].notna()]
+    n3 = it[["lau", "nuts3"]].drop_duplicates()
+    # toutes les communes (y compris non diffusées en mensuel) pour le total de lits du NUTS 3
+    an = pd.read_parquet(PROCESSED / "communes_annual.parquet")[["lau", "nuts3"]].drop_duplicates()
+    allc = pd.concat([n3, an]).drop_duplicates("lau")
+    cap = cap.merge(allc, on="lau", how="inner")
+    cap["share"] = cap["lits_total"] / cap.groupby(["nuts3", "year"])["lits_total"].transform("sum")
+    e = om[(om["c_resid"] == "TOTAL") & (om["geo"].str.len() == 5)][["geo", "year", "month", "nights"]].rename(
+        columns={"geo": "nuts3", "nights": "es"})
+    m = it.merge(cap[["lau", "year", "share"]], on=["lau", "year"]).merge(e, on=["nuts3", "year", "month"])
+    m = m[(m["nights"] > 0) & m["es"].notna()]
+    m["est"] = m["es"] * m["share"]
+    ape = (m["est"] / m["nights"] - 1).abs()
+    ann = m.groupby(["lau", "year"]).agg(est=("est", "sum"), vrai=("nights", "sum"))
+    ape_a = (ann["est"] / ann["vrai"] - 1).abs()
+    # profil saisonnier : corrélation des parts mensuelles
+    corr = m.groupby(["lau", "year"]).apply(lambda g: g["est"].corr(g["nights"]) if len(g) == 12 else np.nan)
+    res = {"cellules": int(len(m)), "communes": int(m["lau"].nunique()),
+           "erreur_mensuelle_mediane_pct": round(float(ape.median() * 100), 1),
+           "erreur_mensuelle_moyenne_pct": round(float(ape.mean() * 100), 1),
+           "erreur_annuelle_mediane_pct": round(float(ape_a.median() * 100), 1),
+           "correlation_profil_mediane": round(float(corr.median()), 2)}
+    # à l'échelle des zones italiennes définies par communes
+    zz = {}
+    for z in zones_df:
+        if z["pays"] == "IT" and z["mode"] == "communes":
+            g = m[m["lau"].isin(z["lau"])].groupby(["year", "month"])[["est", "nights"]].sum()
+            if len(g):
+                zz[z["id"]] = {"erreur_mensuelle_mediane_pct": round(float((g["est"] / g["nights"] - 1).abs().median() * 100), 1),
+                               "erreur_annuelle_pct": round(float((g["est"].sum() / g["nights"].sum() - 1) * 100), 1)}
+    res["par_zone"] = zz
+    return {"cle_capacite_validation_italie": res}
 
 
 if __name__ == "__main__":

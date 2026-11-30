@@ -20,7 +20,7 @@ os.environ.setdefault("PYTHONUTF8", "1")
 
 from pipeline import (  # noqa: E402
     estimate, export, geometry, harmonize, holidays, indices, ingest_communes, ingest_eurostat, ingest_gisco,
-    ingest_holidays, ingest_ssb, validate,
+    ingest_holidays, ingest_osm, ingest_ssb, proxy_osm, validate,
 )
 from pipeline.common import PROCESSED, ROOT, WEB_DATA  # noqa: E402
 
@@ -31,11 +31,13 @@ def ingest(force=False):
     ingest_ssb.main(force)
     ingest_holidays.main(force)
     ingest_communes.main(force)
+    ingest_osm.main(force)
 
 
 def build():
     harmonize.main()
     geometry.main()
+    proxy_osm.main()
     estimate.main()
     holidays.main()
     indices.main()

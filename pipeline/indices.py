@@ -1,7 +1,8 @@
 """Indicateurs : intensité, densité, saisonnalité, rangs percentiles, indice de pression, confiance.
 
-Les rangs percentiles sont calculés sur l'ensemble du panel unités × mois d'une même
-couche et d'une même période (et non mois par mois), cf. cahier des charges §4.2.
+Les rangs percentiles sont calculés sur l'ensemble du panel unités × mois d'une même période
+(et non mois par mois), cf. cahier des charges §4.2. Panel « pays » à part ; régions, NUTS 3 et
+zones partagent un panel commun pour être comparables entre elles.
 
 Sortie : data/processed/indices.parquet
 """
@@ -33,7 +34,10 @@ def compute(cells: pd.DataFrame, weights: dict[str, float], n_ref_years: int = 3
     df["S"] = df["N"] / mean_n
     for col in ("I", "D", "S", "T", "N"):
         df.loc[~np.isfinite(df[col].astype(float)), col] = np.nan
-    grp = df.groupby(["layer", "period"])
+    # Panel de rangs : pays à part ; régions, NUTS 3 et zones dans un panel commun (indices comparables
+    # d'une couche à l'autre, cf. DECISIONS D-031).
+    df["panel"] = np.where(df["layer"] == "pays", "pays", "infranational")
+    grp = df.groupby(["panel", "period"])
     df["pI"] = grp["I"].transform(lambda s: pct_rank(np.log(s.where(s > 0))))
     df["pD"] = grp["D"].transform(lambda s: pct_rank(np.log(s.where(s > 0))))
     df["pS"] = grp["S"].transform(pct_rank)
@@ -47,13 +51,14 @@ def compute(cells: pd.DataFrame, weights: dict[str, float], n_ref_years: int = 3
     conf = []
     expected_years = df["period"].map(lambda p: n_ref_years if p == "ref" else 1)
     for col, default in (("partiel", False), ("sous_estimation", ""), ("approx", False), ("periode_reelle", ""),
-                         ("hotels_seulement", False)):
+                         ("hotels_seulement", False), ("methode_communale", "")):
         if col not in df:
             df[col] = default
         df[col] = df[col].fillna(default)
-    for niveau, ny, ny_exp, plat, sp, flags, partiel, sous, approx, preel, hotels in zip(
+    for niveau, ny, ny_exp, plat, sp, flags, partiel, sous, approx, preel, hotels, meth in zip(
         df["niveau_source"], df["n_years"], expected_years, df["N_plat_raw"], share_plat, df["plat_flags"],
         df["partiel"], df["sous_estimation"], df["approx"], df["periode_reelle"], df["hotels_seulement"],
+        df["methode_communale"],
     ):
         r = []
         if niveau == "n.d.":
@@ -66,6 +71,10 @@ def compute(cells: pd.DataFrame, weights: dict[str, float], n_ref_years: int = 3
             r.append("niveau B (réparti depuis un niveau supérieur)")
         if partiel:
             r.append("secret statistique : somme partielle de communes (sous-estimée)")
+        if meth == "clé de capacité":
+            r.append("communes estimées par clé de capacité INSEE (erreur validée ~35-50 %, profil du département)")
+        if meth == "proxy OSM":
+            r.append("communes estimées par proxy OpenStreetMap (niveau D, calibré sur la Norvège)")
         if hotels:
             r.append("source communale limitée aux hôtels : chalets, campings, locations non comptés (sous-estimée)")
         if sous:
@@ -83,7 +92,7 @@ def compute(cells: pd.DataFrame, weights: dict[str, float], n_ref_years: int = 3
         elif ny < ny_exp:
             r.append(f"période de référence incomplète ({ny}/{ny_exp} ans)")
         reasons.append("; ".join(r))
-        if niveau in ("C", "D"):
+        if niveau in ("C", "D") or meth:
             conf.append("faible")
         elif r:
             conf.append("moyen")

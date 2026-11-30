@@ -1,6 +1,6 @@
 # Carte de pression touristique par région et par mois
 
-Application web statique qui montre, mois par mois, la pression touristique relative (touristes rapportés aux habitants et à la surface) des pays, régions NUTS 2, NUTS 3 et 282 zones touristiques d'Europe, du bleu (calme) au rouge (saturé).
+Application web statique qui montre, mois par mois, la pression touristique relative (touristes rapportés aux habitants et à la surface) des pays, régions NUTS 2, NUTS 3 et 307 zones touristiques d'Europe, du bleu (calme) au rouge (saturé).
 
 ## Démarrage rapide
 
@@ -17,9 +17,9 @@ Mise à jour annuelle : `python run.py ingest --force` puis `python run.py build
 ## Structure
 
 ```
-config/      sources.yaml, poids.yaml, zones.yaml (282 zones touristiques)
-pipeline/    ingest_eurostat.py, ingest_gisco.py, ingest_ssb.py, ingest_holidays.py, ingest_communes.py, harmonize.py,
-             geometry.py, estimate.py, holidays.py, indices.py, export.py, validate.py
+config/      sources.yaml, poids.yaml, zones.yaml (307 zones touristiques)
+pipeline/    ingest_eurostat.py, ingest_gisco.py, ingest_ssb.py, ingest_holidays.py, ingest_communes.py, ingest_osm.py, harmonize.py,
+             geometry.py, proxy_osm.py, estimate.py, holidays.py, indices.py, export.py, validate.py
 data/raw/    téléchargements bruts + .meta.json (URL, date, licence, sha256)
 data/processed/  tables Parquet intermédiaires, validation.json
 web/         index.html, app.js, style.css, methodologie.html, data/ (JSON/GeoJSON générés)

@@ -1,0 +1,23 @@
+# Pondérations par défaut de l'indice de pression (section 4.2 du cahier des charges).
+# Modifiables dans l'interface ; la somme est renormalisée à 1.
+poids:
+  intensite: 0.45   # rang percentile de log(touristes / 100 hab.)
+  densite: 0.35     # rang percentile de log(touristes / km²)
+  saisonnalite: 0.20  # rang percentile de N[m] / moyenne mensuelle de N
+
+# Années de référence : moyenne des 3 dernières années complètes hors 2020-2021.
+annees_reference: [2023, 2024, 2025]
+# Années affichables individuellement dans l'interface.
+annees_affichables: [2022, 2023, 2024, 2025]
+
+# Recouvrement entre plateformes (tour_ce) et statistiques officielles NACE 55.2.
+# total = officiel + plateformes × (1 − recouvrement).
+# Aucun coefficient officiel par pays n'a été trouvé (voir DECISIONS.md, D-004) :
+# valeur par défaut = milieu de l'intervalle [0 ; 1] (choix minimax), testée en sensibilité.
+recouvrement_plateformes:
+  defaut: 0.5
+  par_pays: {}
+
+# Classes de couleur : 7 classes à effectifs égaux (septiles) calculées sur le panel
+# cellules × mois de la couche et de la période affichées (voir DECISIONS.md, D-006).
+classes: 7

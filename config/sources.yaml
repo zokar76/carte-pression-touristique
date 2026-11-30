@@ -1,0 +1,99 @@
+# Sources ingérées par le pipeline. Chaque code a été vérifié dans le catalogue
+# Eurostat (table of contents API) le 2026-11-30 — voir DATA_INVENTORY.md.
+
+eurostat:
+  base_url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/{code}/?format=TSV&compressed=true"
+  licence: "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  datasets:
+    tour_occ_nin2m:
+      titre: "Nuitées dans les hébergements touristiques par mois et région NUTS 2 (depuis 2020)"
+      usage: "Socle mensuel NUTS 2 et pays (niveau A)"
+      phase: 1
+    tour_ce_omn12:
+      titre: "Hébergements de courte durée réservés via plateformes, par mois, résidence du client, NUTS 1 et NUTS 2 (statistiques expérimentales)"
+      usage: "Composante plateformes mensuelle NUTS 2 (niveau A)"
+      phase: 1
+    tour_ce_omr:
+      titre: "Hébergements via plateformes par mois et résidence du client (national)"
+      usage: "Composante plateformes mensuelle, niveau pays"
+      phase: 1
+    tour_occ_nim:
+      titre: "Nuitées dans les hébergements touristiques — données mensuelles nationales"
+      usage: "Profils mensuels nationaux de repli (niveau C) et contrôle de cohérence"
+      phase: 1
+    demo_r_pjanaggr3:
+      titre: "Population au 1er janvier par grand groupe d'âge, sexe et région NUTS 3"
+      usage: "Dénominateur de l'intensité (pays, NUTS 2, NUTS 3)"
+      phase: 1
+    reg_area3:
+      titre: "Superficie par région NUTS 3"
+      usage: "Dénominateur de la densité (surface terrestre L0008)"
+      phase: 1
+    tour_occ_nin3:
+      titre: "Nuitées par région NUTS 3, annuel (depuis 2020)"
+      usage: "Clé de répartition NUTS 2 → NUTS 3 (niveau B)"
+      phase: 2
+    tour_ce_oan3:
+      titre: "Nuitées via plateformes par région NUTS 3, annuel"
+      usage: "Clé de répartition plateformes NUTS 3"
+      phase: 2
+    tour_occ_nin2dc:
+      titre: "Nuitées par degré d'urbanisation et zone littorale/non littorale, NUTS 2"
+      usage: "Typologie littoral/urbain des régions (alternatives comparables)"
+      phase: 2
+    tour_occ_ninraw:
+      titre: "Nuitées par pays d'origine du touriste (annuel, national)"
+      usage: "Pondération des marchés émetteurs (indice de calendrier)"
+      phase: 2
+    tour_ce_oaw:
+      titre: "Nuitées via plateformes par grande région du monde d'origine, NUTS 2"
+      usage: "Origine des clients plateformes"
+      phase: 2
+
+gisco:
+  licence: "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  files:
+    nuts2_2024: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_2.geojson"
+    nuts0_2024: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_0.geojson"
+    nuts3_2024: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_3.geojson"
+    countries_2024: "https://gisco-services.ec.europa.eu/distribution/v2/countries/geojson/CNTR_RG_20M_2024_4326.geojson"
+    nuts3_2021: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2021_4326_LEVL_3.geojson"
+    nuts_attributs_2024: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/csv/NUTS_AT_2024.csv"
+    lau_2024: "https://gisco-services.ec.europa.eu/distribution/v2/lau/gpkg/LAU_RG_01M_2024_4326.gpkg"
+
+ssb:
+  licence: "Statistisk sentralbyrå — CC BY 4.0 (NLOD), https://www.ssb.no/en/diverse/lisens"
+  tables:
+    "12894":
+      titre: "Overnattingar, etter region, innkvarteringstype, bustadland og måned (communes, mensuel, depuis 2024)"
+      url_page: "https://www.ssb.no/statbank/table/12894/"
+      usage: "Nuitées mensuelles par commune (hôtels + campings/hyttegrender/auberges) → zones norvégiennes niveau A"
+
+openholidays:
+  base_url: "https://openholidaysapi.org"
+  licence: "OpenHolidays API — ODbL 1.0, https://www.openholidaysapi.org"
+  annees: [2023, 2024, 2025]
+
+communes:
+  istat:
+    url: "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip"
+    licence: "ISTAT — réutilisation avec citation de la source (licence Creative Commons BY, version à confirmer sur https://www.istat.it/note-legali/)"
+    titre: "Arrivi e presenze negli esercizi ricettivi per comune — dati mensili e annuali"
+    url_page: "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip"
+  hagstofa:
+    url_nuitees: "https://px.hagstofa.is/pxen/api/v1/en/Atvinnuvegir/ferdathjonusta/gisting/3_allartegundirgististada/SAM01603.px"
+    url_population: "https://px.hagstofa.is/pxen/api/v1/en/Ibuar/mannfjoldi/2_byggdir/sveitarfelog/MAN02005.px"
+    licence: "Hagstofa Íslands — réutilisation avec citation de la source (conditions à confirmer sur hagstofa.is)"
+    titre: "Overnight stays in all types of accommodation by municipalities (monthly)"
+    url_page: "https://px.hagstofa.is/pxen/api/v1/en/Atvinnuvegir/ferdathjonusta/gisting/3_allartegundirgististada/SAM01603.px"
+  statfin:
+    url: "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/matk/11lm.px"
+    licence: "Statistics Finland — CC BY 4.0 (à confirmer sur stat.fi)"
+    titre: "Monthly hotel capacity and nights spent by municipality (hôtels seulement)"
+    url_page: "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/matk/11lm.px"
+  ofs:
+    url: "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-1003020000_201/px-x-1003020000_201.px"
+    indicateur_nuitees: "5"
+    licence: "OFS — open government data, utilisation libre avec indication de la source (conditions à confirmer sur bfs.admin.ch)"
+    titre: "Hôtellerie : offre et demande des établissements ouverts par commune et par mois (HESTA, hôtels seulement)"
+    url_page: "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-1003020000_201/px-x-1003020000_201.px"

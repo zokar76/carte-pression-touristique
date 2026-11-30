@@ -6,7 +6,7 @@
 <title>Pression touristique — carte mensuelle</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='8' height='16' fill='%233987e5'/><rect x='8' width='8' height='16' fill='%23e34948'/></svg>">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="map" aria-label="Carte de la pression touristique"></div>
@@ -83,6 +83,8 @@
     <button id="w-reset" class="link-btn">Rétablir 0,45 · 0,35 · 0,20</button>
   </details>
 
+  <div class="row" style="margin-top:10px"><button class="btn" id="open-compare">Comparer des lieux…</button></div>
+
   <section class="legend" id="legend" aria-label="Légende"></section>
 
   <p class="warn-size" id="warn-size"></p>
@@ -100,6 +102,6 @@
 <div id="tooltip" role="tooltip" hidden></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

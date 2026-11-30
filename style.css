@@ -123,3 +123,6 @@ table.cmp th:first-child { text-align: left; }
 table.cmp td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
 table.cmp td.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.cmp .muted { font-size: 11px; }
+@media (max-width: 1300px) and (min-width: 761px) {
+  #compare { left: 12px; right: 12px; z-index: 4; }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthodologie — Pression touristique</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f1f1d; background: #fcfcfb; margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; line-height: 1.55; font-size: 15px; }
+  h1 { font-size: 26px; } h2 { font-size: 19px; margin-top: 30px; } h3 { font-size: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 10px 0; }
+  th, td { border-bottom: 1px solid #e4e2dc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; background: #f6f4ef; }
+  code { background: #f1efe9; padding: 1px 4px; border-radius: 4px; font-size: 13px; }
+  a { color: #256abf; }
+  .back { font-size: 13px; }
+  .src { margin-top: 30px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="index.html">← Retour à la carte</a></p>
+  <article id="doc">Chargement…</article>
+  <section class="src" id="sources"></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+  Promise.all([fetch("METHODOLOGIE.md").then(r => r.text()), fetch("data/meta.json").then(r => r.json())])
+    .then(([md, meta]) => {
+      document.getElementById("doc").innerHTML = marked.parse(md);
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      document.getElementById("sources").innerHTML = "<h2>Fichiers sources de cette version</h2><table><tr><th>Code</th><th>Usage</th><th>Extrait le</th></tr>" +
+        meta.sources.map(s => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.code)}</a></td><td>${esc(s.usage)}</td><td>${esc(s.date_extraction)}</td></tr>`).join("") +
+        `</table><p>Données construites le ${esc(meta.build.slice(0, 10))}.</p>`;
+    })
+    .catch(e => document.getElementById("doc").textContent = "Erreur de chargement : " + e.message);
+</script>
+</body>
+</html>

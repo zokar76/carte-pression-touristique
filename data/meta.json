@@ -1,0 +1,284 @@
+{
+ "build": "2026-11-30T12:21:59+00:00",
+ "poids": {
+  "intensite": 0.45,
+  "densite": 0.35,
+  "saisonnalite": 0.2
+ },
+ "recouvrement_plateformes": {
+  "defaut": 0.5,
+  "par_pays": {}
+ },
+ "periodes": {
+  "ref": [
+   2023,
+   2024,
+   2025
+  ],
+  "2022": [
+   2022
+  ],
+  "2023": [
+   2023
+  ],
+  "2024": [
+   2024
+  ],
+  "2025": [
+   2025
+  ]
+ },
+ "sources": [
+  {
+   "code": "tour_occ_nin2m",
+   "titre": "Nuitées dans les hébergements touristiques par mois et région NUTS 2 (depuis 2020)",
+   "usage": "Socle mensuel NUTS 2 et pays (niveau A)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_nin2m/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_ce_omn12",
+   "titre": "Hébergements de courte durée réservés via plateformes, par mois, résidence du client, NUTS 1 et NUTS 2 (statistiques expérimentales)",
+   "usage": "Composante plateformes mensuelle NUTS 2 (niveau A)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_ce_omn12/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_ce_omn12/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_ce_omr",
+   "titre": "Hébergements via plateformes par mois et résidence du client (national)",
+   "usage": "Composante plateformes mensuelle, niveau pays",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_ce_omr/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_ce_omr/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_occ_nim",
+   "titre": "Nuitées dans les hébergements touristiques — données mensuelles nationales",
+   "usage": "Profils mensuels nationaux de repli (niveau C) et contrôle de cohérence",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_nim/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "demo_r_pjanaggr3",
+   "titre": "Population au 1er janvier par grand groupe d'âge, sexe et région NUTS 3",
+   "usage": "Dénominateur de l'intensité (pays, NUTS 2, NUTS 3)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_r_pjanaggr3/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "reg_area3",
+   "titre": "Superficie par région NUTS 3",
+   "usage": "Dénominateur de la densité (surface terrestre L0008)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/reg_area3/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/reg_area3/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_occ_nin3",
+   "titre": "Nuitées par région NUTS 3, annuel (depuis 2020)",
+   "usage": "Clé de répartition NUTS 2 → NUTS 3 (niveau B)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin3/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_nin3/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_ce_oan3",
+   "titre": "Nuitées via plateformes par région NUTS 3, annuel",
+   "usage": "Clé de répartition plateformes NUTS 3",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_ce_oan3/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_ce_oan3/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_occ_nin2dc",
+   "titre": "Nuitées par degré d'urbanisation et zone littorale/non littorale, NUTS 2",
+   "usage": "Typologie littoral/urbain des régions (alternatives comparables)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2dc/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_nin2dc/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_occ_ninraw",
+   "titre": "Nuitées par pays d'origine du touriste (annuel, national)",
+   "usage": "Pondération des marchés émetteurs (indice de calendrier)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_ninraw/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_ninraw/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "tour_ce_oaw",
+   "titre": "Nuitées via plateformes par grande région du monde d'origine, NUTS 2",
+   "usage": "Origine des clients plateformes",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_ce_oaw/default/table?lang=fr",
+   "url_api": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_ce_oaw/?format=TSV&compressed=true",
+   "date_extraction": "2026-11-30",
+   "licence": "Eurostat — réutilisation autorisée avec mention de la source (Commission Decision 2011/833/EU), https://ec.europa.eu/eurostat/about-us/policies/copyright"
+  },
+  {
+   "code": "GISCO nuts2_2024",
+   "titre": "Limites administratives GISCO 1:20M",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_2.geojson",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_2.geojson",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "GISCO nuts0_2024",
+   "titre": "Limites administratives GISCO 1:20M",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_0.geojson",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_0.geojson",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "GISCO nuts3_2024",
+   "titre": "Limites administratives GISCO 1:20M",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_3.geojson",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_3.geojson",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "GISCO countries_2024",
+   "titre": "Limites administratives GISCO 1:20M",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/countries/geojson/CNTR_RG_20M_2024_4326.geojson",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/countries/geojson/CNTR_RG_20M_2024_4326.geojson",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "GISCO nuts3_2021",
+   "titre": "Limites administratives GISCO 1:20M",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2021_4326_LEVL_3.geojson",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2021_4326_LEVL_3.geojson",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "GISCO nuts_attributs_2024",
+   "titre": "Typologies NUTS 2024 (littoral, montagne, urbain)",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/csv/NUTS_AT_2024.csv",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/csv/NUTS_AT_2024.csv",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "GISCO lau_2024",
+   "titre": "Communes LAU 2024 (GISCO, 1:1M) — géométrie, population, surface",
+   "usage": "Géométries",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/lau/gpkg/LAU_RG_01M_2024_4326.gpkg",
+   "url_api": "https://gisco-services.ec.europa.eu/distribution/v2/lau/gpkg/LAU_RG_01M_2024_4326.gpkg",
+   "date_extraction": "2026-11-30",
+   "licence": "© EuroGeographics pour les limites administratives — https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units"
+  },
+  {
+   "code": "SSB 12894",
+   "titre": "Overnattingar, etter region, innkvarteringstype, bustadland og måned (communes, mensuel, depuis 2024)",
+   "usage": "Nuitées mensuelles par commune (hôtels + campings/hyttegrender/auberges) → zones norvégiennes niveau A",
+   "url": "https://www.ssb.no/statbank/table/12894/",
+   "url_api": "https://data.ssb.no/api/v0/no/table/12894",
+   "date_extraction": "2026-11-30",
+   "licence": "Statistisk sentralbyrå — CC BY 4.0 (NLOD), https://www.ssb.no/en/diverse/lisens"
+  },
+  {
+   "code": "ISTAT communes",
+   "titre": "Arrivi e presenze negli esercizi ricettivi per comune — dati mensili e annuali",
+   "usage": "Nuitées mensuelles par commune (zones)",
+   "url": "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
+   "url_api": "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
+   "date_extraction": "2026-11-30",
+   "licence": "ISTAT — réutilisation avec citation de la source (licence Creative Commons BY, version à confirmer sur https://www.istat.it/note-legali/)"
+  },
+  {
+   "code": "Hagstofa SAM01603",
+   "titre": "Overnight stays in all types of accommodation by municipalities (monthly)",
+   "usage": "Nuitées mensuelles par commune (zones)",
+   "url": "https://px.hagstofa.is/pxen/api/v1/en/Atvinnuvegir/ferdathjonusta/gisting/3_allartegundirgististada/SAM01603.px",
+   "url_api": "https://px.hagstofa.is/pxen/api/v1/en/Atvinnuvegir/ferdathjonusta/gisting/3_allartegundirgististada/SAM01603.px",
+   "date_extraction": "2026-11-30",
+   "licence": "Hagstofa Íslands — réutilisation avec citation de la source (conditions à confirmer sur hagstofa.is)"
+  },
+  {
+   "code": "Statistics Finland 11lm",
+   "titre": "Monthly hotel capacity and nights spent by municipality (hôtels seulement)",
+   "usage": "Nuitées mensuelles par commune (zones)",
+   "url": "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/matk/11lm.px",
+   "url_api": "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/matk/11lm.px",
+   "date_extraction": "2026-11-30",
+   "licence": "Statistics Finland — CC BY 4.0 (à confirmer sur stat.fi)"
+  },
+  {
+   "code": "OFS HESTA communes",
+   "titre": "Hôtellerie : offre et demande des établissements ouverts par commune et par mois (HESTA, hôtels seulement)",
+   "usage": "Nuitées mensuelles par commune (zones)",
+   "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-1003020000_201/px-x-1003020000_201.px",
+   "url_api": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-1003020000_201/px-x-1003020000_201.px",
+   "date_extraction": "2026-11-30",
+   "licence": "OFS — open government data, utilisation libre avec indication de la source (conditions à confirmer sur bfs.admin.ch)"
+  },
+  {
+   "code": "OpenHolidays",
+   "titre": "Vacances scolaires 2023-2025 par pays et subdivision",
+   "usage": "Indice de calendrier (pics liés aux vacances)",
+   "url": "https://www.openholidaysapi.org",
+   "url_api": "https://openholidaysapi.org",
+   "date_extraction": "2026-11-30",
+   "licence": "OpenHolidays API — ODbL 1.0, https://www.openholidaysapi.org"
+  }
+ ],
+ "calendrier_pays_couverts": [
+  "AD",
+  "AL",
+  "AT",
+  "BE",
+  "BG",
+  "BY",
+  "CH",
+  "CZ",
+  "DE",
+  "EE",
+  "ES",
+  "FR",
+  "HR",
+  "HU",
+  "IE",
+  "IT",
+  "LI",
+  "LT",
+  "LU",
+  "LV",
+  "MC",
+  "MD",
+  "MT",
+  "MX",
+  "NL",
+  "PL",
+  "PT",
+  "RO",
+  "RS",
+  "SI",
+  "SK",
+  "SM",
+  "ZA"
+ ]
+}

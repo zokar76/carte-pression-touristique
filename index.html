@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pression touristique — carte mensuelle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='8' height='16' fill='%233987e5'/><rect x='8' width='8' height='16' fill='%23e34948'/></svg>">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Carte de la pression touristique"></div>
+
+<aside id="controls" class="panel">
+  <header class="brand">
+    <h1>Pression touristique</h1>
+    <p class="sub">Touristes rapportés aux habitants et à la surface, mois par mois</p>
+  </header>
+
+  <div class="search">
+    <input id="search" type="search" list="search-list" placeholder="Rechercher un lieu (ex. Bretagne, Kriti)…" autocomplete="off" aria-label="Rechercher un lieu">
+    <datalist id="search-list"></datalist>
+  </div>
+
+  <section class="ctl">
+    <div class="row month-row">
+      <button id="play" class="icon-btn" title="Animer les 12 mois" aria-label="Animer">▶</button>
+      <input id="month" type="range" min="1" max="12" step="1" value="7" aria-label="Mois">
+      <output id="month-label">Juillet</output>
+    </div>
+    <div class="row chips" id="seasons" role="group" aria-label="Période de l'année">
+      <button data-sel="m" class="chip on">Mois</button>
+      <button data-sel="12,1,2" class="chip">Hiver</button>
+      <button data-sel="3,4,5" class="chip">Printemps</button>
+      <button data-sel="6,7,8" class="chip">Été</button>
+      <button data-sel="9,10,11" class="chip">Automne</button>
+      <button data-sel="1,2,3,4,5,6,7,8,9,10,11,12" class="chip">Année</button>
+    </div>
+  </section>
+
+  <section class="ctl grid2">
+    <label>Couche
+      <select id="layer">
+        <option value="zones">Zones touristiques</option>
+        <option value="regions" selected>Régions (NUTS 2)</option>
+        <option value="nuts3">Départements, provinces (NUTS 3)</option>
+        <option value="pays">Pays</option>
+      </select>
+    </label>
+    <label>Indicateur
+      <select id="indicator">
+        <option value="IP" selected>Indice de pression</option>
+        <option value="I">Intensité (touristes / 100 hab.)</option>
+        <option value="D">Densité (touristes / km²)</option>
+        <option value="S">Saisonnalité</option>
+        <option value="N">Nuitées</option>
+      </select>
+    </label>
+    <label>Années
+      <select id="period">
+        <option value="ref" selected>Réf. 2023-2025</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+      </select>
+    </label>
+    <label>Filtre « calme »
+      <select id="calm">
+        <option value="7" selected>Tout afficher</option>
+        <option value="2">Classes 1-2 seulement</option>
+        <option value="3">Classes 1-3 seulement</option>
+        <option value="4">Classes 1-4 seulement</option>
+      </select>
+    </label>
+  </section>
+
+  <details class="ctl" id="weights-box">
+    <summary>Pondérations de l'indice</summary>
+    <label class="w">Intensité <input type="range" id="w-I" min="0" max="1" step="0.05"><output></output></label>
+    <label class="w">Densité <input type="range" id="w-D" min="0" max="1" step="0.05"><output></output></label>
+    <label class="w">Saisonnalité <input type="range" id="w-S" min="0" max="1" step="0.05"><output></output></label>
+    <button id="w-reset" class="link-btn">Rétablir 0,45 · 0,35 · 0,20</button>
+  </details>
+
+  <section class="legend" id="legend" aria-label="Légende"></section>
+
+  <p class="warn-size" id="warn-size"></p>
+
+  <footer class="foot">
+    <a href="methodologie.html" target="_blank" rel="noopener">Méthodologie & sources</a>
+    <span id="build"></span>
+  </footer>
+</aside>
+
+<aside id="fiche" class="panel hidden" aria-live="polite"></aside>
+
+<section id="compare" class="panel hidden" aria-label="Comparateur"></section>
+
+<div id="tooltip" role="tooltip" hidden></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
